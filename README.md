@@ -102,4 +102,4 @@ bannerforge/
 
 ## 📄 License
 
-MIT © your-username
+MIT © umarlego0
