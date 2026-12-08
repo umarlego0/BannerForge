@@ -7,11 +7,9 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23161b22'/><text y='22' x='4' font-size='20'>⚡</text></svg>">
 <style>
 /* ══════════════════════════════════════════
-   BANNERFORGE — STYLESHEET
+   BANNERFORGE v2 — STYLESHEET
    GitHub Dark Dimmed design system
 ══════════════════════════════════════════ */
-
-/* ── Design Tokens ── */
 :root {
   --bg-canvas:    #0d1117;
   --bg-panel:     #161b22;
@@ -39,8 +37,6 @@
   --header-h:     52px;
   --transition:   .15s cubic-bezier(.4,0,.2,1);
 }
-
-/* ── Reset & Base ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 13px; }
 body {
@@ -54,16 +50,12 @@ body {
   user-select: none;
 }
 input, select, textarea, button { font-family: inherit; font-size: inherit; }
-
-/* ── Scrollbar ── */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #484f58; }
 
-/* ══════════════════════════════════════════
-   HEADER
-══════════════════════════════════════════ */
+/* ── HEADER ── */
 .app-header {
   height: var(--header-h);
   background: var(--bg-panel);
@@ -76,793 +68,379 @@ input, select, textarea, button { font-family: inherit; font-size: inherit; }
   gap: 12px;
   z-index: 10;
 }
-
-.header-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.brand-name {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-primary);
-  letter-spacing: -.01em;
-}
-
+.header-brand { display: flex; align-items: center; gap: 10px; }
+.brand-name { font-size: 14px; font-weight: 600; color: var(--text-primary); letter-spacing: -.01em; }
 .brand-tag {
-  font-size: 11px;
-  color: var(--text-muted);
-  background: var(--bg-hover);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 2px 8px;
-  display: none;
+  font-size: 11px; color: var(--text-muted);
+  background: var(--bg-hover); border: 1px solid var(--border);
+  border-radius: 20px; padding: 2px 8px; display: none;
 }
 @media (min-width: 900px) { .brand-tag { display: inline-block; } }
+.header-center { display: flex; align-items: center; gap: 2px; }
+.header-actions { display: flex; align-items: center; gap: 8px; }
 
-.header-actions {
+/* MODE SWITCHER in header */
+.mode-switcher {
   display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* ══════════════════════════════════════════
-   BUTTONS
-══════════════════════════════════════════ */
-button { cursor: pointer; border: none; outline: none; transition: var(--transition); }
-
-.btn-primary {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  background: var(--accent-blue);
-  color: #0d1117;
-  font-weight: 600;
-  border-radius: var(--radius-md);
-  font-size: 12.5px;
-  white-space: nowrap;
-}
-.btn-primary:hover { background: #79b8ff; }
-
-.btn-secondary {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 7px 12px;
-  background: var(--bg-hover);
-  color: var(--text-primary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  font-size: 12px;
-  font-weight: 500;
-}
-.btn-secondary:hover { background: #21262d; border-color: #8b949e; }
-.btn-secondary.full-width { width: 100%; margin-top: 8px; }
-
-.btn-ghost {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  background: transparent;
-  color: var(--text-secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  font-size: 12px;
-}
-.btn-ghost:hover { color: var(--text-primary); background: var(--bg-hover); }
-
-.btn-sm { padding: 4px 8px; font-size: 11.5px; }
-
-.btn-group {
-  display: flex;
+  background: var(--bg-canvas);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
+  flex-shrink: 0;
 }
-.btn-seg {
-  flex: 1;
-  padding: 5px 10px;
+.mode-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 14px;
   background: transparent;
   color: var(--text-secondary);
-  border: none;
-  font-size: 12px;
-  cursor: pointer;
-  transition: var(--transition);
-  border-right: 1px solid var(--border);
+  border: none; border-right: 1px solid var(--border);
+  font-size: 12px; font-weight: 500;
+  cursor: pointer; transition: var(--transition);
+  white-space: nowrap;
+}
+.mode-btn:last-child { border-right: none; }
+.mode-btn:hover { color: var(--text-primary); background: var(--bg-hover); }
+.mode-btn.active { color: var(--accent-blue); background: rgba(88,166,255,.08); font-weight: 600; }
+.mode-btn svg { flex-shrink: 0; }
+
+/* ── BUTTONS ── */
+button { cursor: pointer; border: none; outline: none; transition: var(--transition); }
+.btn-primary {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 14px;
+  background: var(--accent-blue); color: #0d1117;
+  font-weight: 600; border-radius: var(--radius-md); font-size: 12.5px; white-space: nowrap;
+}
+.btn-primary:hover { background: #79b8ff; }
+.btn-primary.green { background: var(--accent-green); }
+.btn-primary.green:hover { background: #56d364; }
+.btn-secondary {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px 12px;
+  background: var(--bg-hover); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  font-size: 12px; font-weight: 500;
+}
+.btn-secondary:hover { background: #21262d; border-color: #8b949e; }
+.btn-secondary.full-width { width: 100%; margin-top: 8px; }
+.btn-ghost {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 10px;
+  background: transparent; color: var(--text-secondary);
+  border: 1px solid var(--border); border-radius: var(--radius-md); font-size: 12px;
+}
+.btn-ghost:hover { color: var(--text-primary); background: var(--bg-hover); }
+.btn-sm { padding: 4px 8px; font-size: 11.5px; }
+.btn-icon {
+  width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+  background: transparent; border: none; color: var(--text-muted);
+  border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); flex-shrink: 0;
+}
+.btn-icon:hover { color: var(--text-primary); background: var(--bg-hover); }
+.btn-group {
+  display: flex; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;
+}
+.btn-seg {
+  flex: 1; padding: 5px 10px;
+  background: transparent; color: var(--text-secondary);
+  border: none; border-right: 1px solid var(--border);
+  font-size: 12px; cursor: pointer; transition: var(--transition);
 }
 .btn-seg:last-child { border-right: none; }
 .btn-seg:hover { background: var(--bg-hover); color: var(--text-primary); }
 .btn-seg.active { background: var(--accent-blue); color: #fff; font-weight: 600; }
 
-/* ══════════════════════════════════════════
-   STUDIO LAYOUT
-══════════════════════════════════════════ */
+/* ── STUDIO LAYOUT ── */
 .studio {
-  flex: 1;
-  display: grid;
+  flex: 1; display: grid;
   grid-template-columns: var(--panel-width) 1fr var(--panel-width);
-  overflow: hidden;
-  min-height: 0;
+  overflow: hidden; min-height: 0;
 }
-
-/* ── Panels ── */
-.panel {
-  background: var(--bg-panel);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
+.panel { background: var(--bg-panel); display: flex; flex-direction: column; overflow: hidden; }
 .panel-left  { border-right: 1px solid var(--border); }
 .panel-right { border-left: 1px solid var(--border); }
 .panel-center { background: var(--bg-canvas); }
-
-.panel-scroll {
-  flex: 1;
-  overflow-y: auto;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-/* ── Panel Sections ── */
-.panel-section {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border-muted);
-}
+.panel-scroll { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+.panel-section { padding: 10px 0; border-bottom: 1px solid var(--border-muted); }
 .panel-section:last-child { border-bottom: none; }
-
 .section-label {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  color: var(--text-muted);
-  margin-bottom: 10px;
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--text-muted); margin-bottom: 10px;
 }
-
 .subsection-label {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin: 10px 0 6px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  font-size: 11px; font-weight: 600; color: var(--text-secondary);
+  margin: 10px 0 6px; display: flex; align-items: center; gap: 6px;
 }
-
-/* ── Controls ── */
-.control-row {
-  margin-bottom: 10px;
-}
+.control-row { margin-bottom: 10px; }
 .control-row:last-child { margin-bottom: 0; }
-
-.control-row.row-inline {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.control-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-  color: var(--text-secondary);
-  margin-bottom: 5px;
-}
-
+.control-row.row-inline { display: flex; align-items: center; justify-content: space-between; }
+.control-label { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-secondary); margin-bottom: 5px; }
 .row-inline .control-label { margin-bottom: 0; }
+.val-display { font-family: var(--font-mono); font-size: 11px; color: var(--accent-blue); }
 
-.val-display {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--accent-blue);
-}
-
-/* ── Slider ── */
-.slider {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 4px;
-  background: var(--border);
-  border-radius: 2px;
-  outline: none;
-  cursor: pointer;
-}
-.slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--accent-blue);
-  border: 2px solid var(--bg-panel);
-  cursor: pointer;
-  box-shadow: 0 0 0 2px rgba(88,166,255,.3);
-  transition: box-shadow var(--transition);
-}
-.slider::-webkit-slider-thumb:hover { box-shadow: 0 0 0 4px rgba(88,166,255,.4); }
-.slider::-moz-range-thumb {
-  width: 14px; height: 14px;
-  border-radius: 50%;
-  background: var(--accent-blue);
-  border: 2px solid var(--bg-panel);
-  cursor: pointer;
-}
-
-/* ── Text Input ── */
+/* ── FORM CONTROLS ── */
+.slider { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; background: var(--border); border-radius: 2px; outline: none; cursor: pointer; }
+.slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--accent-blue); border: 2px solid var(--bg-panel); cursor: pointer; box-shadow: 0 0 0 2px rgba(88,166,255,.3); }
+.slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--accent-blue); border: 2px solid var(--bg-panel); cursor: pointer; }
 .text-input {
-  width: 100%;
-  padding: 6px 9px;
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
-  font-size: 12px;
-  outline: none;
-  transition: border-color var(--transition);
-  user-select: auto;
+  width: 100%; padding: 6px 9px;
+  background: var(--bg-input); border: 1px solid var(--border);
+  border-radius: var(--radius-md); color: var(--text-primary);
+  font-size: 12px; outline: none; transition: border-color var(--transition); user-select: auto;
 }
 .text-input:focus { border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(88,166,255,.15); }
 .text-input::placeholder { color: var(--text-muted); }
-
-/* ── Select ── */
+.textarea-input {
+  width: 100%; padding: 7px 9px;
+  background: var(--bg-input); border: 1px solid var(--border);
+  border-radius: var(--radius-md); color: var(--text-primary);
+  font-size: 12px; outline: none; transition: border-color var(--transition);
+  resize: vertical; min-height: 80px; line-height: 1.6; user-select: auto;
+}
+.textarea-input:focus { border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(88,166,255,.15); }
+.textarea-input::placeholder { color: var(--text-muted); }
 .select-input {
-  width: 100%;
-  padding: 6px 9px;
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
-  font-size: 12px;
-  outline: none;
-  cursor: pointer;
-  appearance: none;
+  width: 100%; padding: 6px 9px;
+  background: var(--bg-input); border: 1px solid var(--border);
+  border-radius: var(--radius-md); color: var(--text-primary);
+  font-size: 12px; outline: none; cursor: pointer; appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b949e' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 8px center;
-  padding-right: 28px;
+  background-repeat: no-repeat; background-position: right 8px center; padding-right: 28px;
 }
 .select-input:focus { border-color: var(--accent-blue); }
 .select-input option { background: #161b22; }
-
-/* ── Color Controls ── */
-.color-pick {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 28px;
-  height: 28px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  padding: 2px;
-  background: var(--bg-input);
-  flex-shrink: 0;
-}
+.color-pick { -webkit-appearance: none; appearance: none; width: 28px; height: 28px; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; padding: 2px; background: var(--bg-input); flex-shrink: 0; }
 .color-pick::-webkit-color-swatch-wrapper { padding: 0; }
 .color-pick::-webkit-color-swatch { border: none; border-radius: 2px; }
-
-.color-hex {
-  width: 80px;
-  padding: 5px 7px;
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  outline: none;
-  user-select: auto;
-}
+.color-hex { width: 80px; padding: 5px 7px; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-mono); font-size: 11px; outline: none; user-select: auto; }
 .color-hex:focus { border-color: var(--accent-blue); }
-
-.color-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.inline-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* ── Toggle (checkbox) ── */
-.toggle {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 32px;
-  height: 18px;
-  background: var(--border);
-  border-radius: 9px;
-  cursor: pointer;
-  position: relative;
-  transition: background var(--transition);
-  flex-shrink: 0;
-}
-.toggle::after {
-  content: '';
-  position: absolute;
-  top: 2px; left: 2px;
-  width: 14px; height: 14px;
-  background: white;
-  border-radius: 50%;
-  transition: transform var(--transition);
-  box-shadow: var(--shadow-sm);
-}
+.color-row { display: flex; align-items: center; gap: 8px; }
+.inline-controls { display: flex; align-items: center; gap: 8px; }
+.toggle { -webkit-appearance: none; appearance: none; width: 32px; height: 18px; background: var(--border); border-radius: 9px; cursor: pointer; position: relative; transition: background var(--transition); flex-shrink: 0; }
+.toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; background: white; border-radius: 50%; transition: transform var(--transition); box-shadow: var(--shadow-sm); }
 .toggle:checked { background: var(--accent-blue); }
 .toggle:checked::after { transform: translateX(14px); }
 
-/* ══════════════════════════════════════════
-   TEMPLATES GRID
-══════════════════════════════════════════ */
-.templates-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-}
-
+/* ── TEMPLATES GRID ── */
+.templates-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .template-card {
-  position: relative;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  cursor: pointer;
-  border: 1.5px solid var(--border);
-  aspect-ratio: 3/1;
+  position: relative; border-radius: var(--radius-md); overflow: hidden;
+  cursor: pointer; border: 1.5px solid var(--border); aspect-ratio: 3/1;
   transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
-.template-card:hover {
-  border-color: var(--accent-blue);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(88,166,255,.2);
-}
-.template-card.active {
-  border-color: var(--accent-blue);
-  box-shadow: 0 0 0 2px rgba(88,166,255,.3);
-}
+.template-card:hover { border-color: var(--accent-blue); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(88,166,255,.2); }
+.template-card.active { border-color: var(--accent-blue); box-shadow: 0 0 0 2px rgba(88,166,255,.3); }
+.template-thumb { width: 100%; height: 100%; display: block; }
+.template-name { position: absolute; bottom: 0; left: 0; right: 0; font-size: 9.5px; font-weight: 600; text-align: center; padding: 3px 4px; background: rgba(0,0,0,.7); backdrop-filter: blur(4px); color: #fff; letter-spacing: .02em; }
 
-.template-thumb {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.template-name {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  font-size: 9.5px;
-  font-weight: 600;
-  text-align: center;
-  padding: 3px 4px;
-  background: rgba(0,0,0,.7);
-  backdrop-filter: blur(4px);
-  color: #fff;
-  letter-spacing: .02em;
-}
-
-/* ══════════════════════════════════════════
-   CENTER PANEL — PREVIEW
-══════════════════════════════════════════ */
+/* ── CENTER PANEL ── */
 .preview-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-panel);
-  gap: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; border-bottom: 1px solid var(--border);
+  background: var(--bg-panel); gap: 12px; flex-shrink: 0;
 }
-
-.preview-label {
-  font-size: 11px;
-  color: var(--text-muted);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-}
-
-.github-toggle {
-  display: flex;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-}
+.preview-label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.github-toggle { display: flex; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
 .gh-theme-btn {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
-  background: transparent;
-  color: var(--text-secondary);
-  border: none;
-  font-size: 11.5px;
-  cursor: pointer;
-  transition: var(--transition);
-  border-right: 1px solid var(--border);
+  display: flex; align-items: center; gap: 5px; padding: 5px 10px;
+  background: transparent; color: var(--text-secondary); border: none;
+  border-right: 1px solid var(--border); font-size: 11.5px; cursor: pointer; transition: var(--transition);
 }
 .gh-theme-btn:last-child { border-right: none; }
 .gh-theme-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
 .gh-theme-btn.active { background: var(--bg-hover); color: var(--text-primary); font-weight: 600; }
+.zoom-controls { display: flex; align-items: center; gap: 6px; }
+.zoom-val { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); min-width: 32px; text-align: center; }
 
-.zoom-controls {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.zoom-val {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-secondary);
-  min-width: 32px;
-  text-align: center;
-}
+/* Panel view switching */
+.panel-view { display: none; flex-direction: column; flex: 1; overflow: hidden; }
+.panel-view.active { display: flex; }
 
-/* README Mock Frame */
-.readme-frame-wrapper {
-  flex: 1;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  overflow: auto;
-  padding: 24px 16px;
-}
-
+/* README frame wrapper */
+.readme-frame-wrapper { flex: 1; display: flex; align-items: flex-start; justify-content: center; overflow: auto; padding: 24px 16px; }
 .readme-frame {
-  width: 100%;
-  max-width: 820px;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-  background: #0d1117;
+  width: 100%; max-width: 820px;
+  border-radius: var(--radius-lg); border: 1px solid var(--border);
+  overflow: hidden; box-shadow: var(--shadow-md); background: #0d1117;
   transition: background .2s, border-color .2s;
 }
-
-.readme-frame[data-theme="light"] {
-  background: #ffffff;
-  border-color: #d0d7de;
-}
-
-.readme-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--border);
-  background: #161b22;
-  font-size: 12px;
-}
-.readme-frame[data-theme="light"] .readme-topbar {
-  background: #f6f8fa;
-  border-bottom-color: #d0d7de;
-  color: #24292f;
-}
-
-.readme-breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--text-secondary);
-  font-size: 12px;
-}
+.readme-frame[data-theme="light"] { background: #ffffff; border-color: #d0d7de; }
+.readme-topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--border); background: #161b22; font-size: 12px; }
+.readme-frame[data-theme="light"] .readme-topbar { background: #f6f8fa; border-bottom-color: #d0d7de; color: #24292f; }
+.readme-breadcrumb { display: flex; align-items: center; gap: 4px; color: var(--text-secondary); font-size: 12px; }
 .readme-frame[data-theme="light"] .readme-breadcrumb { color: #57606a; }
 .readme-breadcrumb .bold { color: var(--accent-blue); font-weight: 600; }
 .readme-frame[data-theme="light"] .readme-breadcrumb .bold { color: #0969da; }
 .readme-breadcrumb .sep { color: var(--text-muted); }
 .readme-breadcrumb .readme-repo-icon { font-size: 14px; }
-.readme-tab {
-  font-size: 11px;
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 2px 8px;
-  color: var(--text-secondary);
-}
-.readme-frame[data-theme="light"] .readme-tab {
-  background: #fff;
-  border-color: #d0d7de;
-  color: #57606a;
-}
-
-.readme-body {
-  padding: 24px 32px 32px;
-}
-
-.banner-preview-area {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 16px;
-  transform-origin: top center;
-}
-
-#svg-container {
-  display: inline-block;
-  line-height: 0;
-  border-radius: 8px;
-  overflow: hidden;
-}
-#svg-container svg {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-.badge-row-preview {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  justify-content: center;
-  margin-bottom: 16px;
-  min-height: 10px;
-}
-
+.readme-tab { font-size: 11px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px 8px; color: var(--text-secondary); }
+.readme-frame[data-theme="light"] .readme-tab { background: #fff; border-color: #d0d7de; color: #57606a; }
+.readme-body { padding: 24px 32px 32px; }
+.banner-preview-area { display: flex; justify-content: center; margin-bottom: 16px; transform-origin: top center; }
+#svg-container { display: inline-block; line-height: 0; border-radius: 8px; overflow: hidden; }
+#svg-container svg { display: block; max-width: 100%; height: auto; }
+.badge-row-preview { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 16px; min-height: 10px; }
 .readme-placeholder-text { margin-top: 16px; }
-.readme-line {
-  height: 10px;
-  border-radius: 4px;
-  margin-bottom: 8px;
-  background: rgba(139,148,158,.1);
-}
+.readme-line { height: 10px; border-radius: 4px; margin-bottom: 8px; background: rgba(139,148,158,.1); }
 .readme-frame[data-theme="light"] .readme-line { background: rgba(0,0,0,.07); }
-.readme-line.wide  { width: 90%; }
-.readme-line.medium { width: 70%; }
-.readme-line.short { width: 45%; }
+.readme-line.wide { width: 90%; } .readme-line.medium { width: 70%; } .readme-line.short { width: 45%; }
 
-/* ══════════════════════════════════════════
-   EXPORT DRAWER
-══════════════════════════════════════════ */
-.export-drawer {
-  border-top: 1px solid var(--border);
-  background: var(--bg-panel);
-  display: flex;
-  flex-direction: column;
-  max-height: 200px;
+/* ── README FULL PREVIEW ── */
+.readme-full-frame {
+  width: 100%; max-width: 820px;
+  border-radius: var(--radius-lg); border: 1px solid var(--border);
+  overflow: hidden; box-shadow: var(--shadow-md);
 }
+.readme-full-topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: #161b22; border-bottom: 1px solid var(--border); }
+.readme-full-frame[data-theme="light"] .readme-full-topbar { background: #f6f8fa; border-bottom-color: #d0d7de; }
+.readme-rendered-body {
+  padding: 32px; overflow-y: auto;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px; line-height: 1.6;
+  background: #0d1117; color: #e6edf3; min-height: 300px;
+}
+.readme-full-frame[data-theme="light"] .readme-rendered-body { background: #fff; color: #1f2328; }
+/* Rendered markdown styles inside preview */
+.readme-rendered-body h1 { font-size: 28px; font-weight: 700; border-bottom: 1px solid #30363d; padding-bottom: 8px; margin: 0 0 16px; }
+.readme-rendered-body h2 { font-size: 22px; font-weight: 600; border-bottom: 1px solid #21262d; padding-bottom: 6px; margin: 24px 0 12px; }
+.readme-rendered-body h3 { font-size: 18px; font-weight: 600; margin: 20px 0 10px; }
+.readme-full-frame[data-theme="light"] .readme-rendered-body h1,
+.readme-full-frame[data-theme="light"] .readme-rendered-body h2 { border-bottom-color: #d0d7de; }
+.readme-rendered-body p { margin: 0 0 14px; }
+.readme-rendered-body ul, .readme-rendered-body ol { margin: 0 0 14px; padding-left: 24px; }
+.readme-rendered-body li { margin-bottom: 4px; }
+.readme-rendered-body code { background: rgba(110,118,129,.2); border-radius: 4px; padding: 2px 6px; font-family: var(--font-mono); font-size: 12px; }
+.readme-full-frame[data-theme="light"] .readme-rendered-body code { background: rgba(175,184,193,.2); }
+.readme-rendered-body pre { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 0 0 14px; }
+.readme-full-frame[data-theme="light"] .readme-rendered-body pre { background: #f6f8fa; border-color: #d0d7de; }
+.readme-rendered-body pre code { background: none; padding: 0; font-size: 13px; color: #e6edf3; }
+.readme-full-frame[data-theme="light"] .readme-rendered-body pre code { color: #1f2328; }
+.readme-rendered-body a { color: var(--accent-blue); text-decoration: none; }
+.readme-rendered-body a:hover { text-decoration: underline; }
+.readme-full-frame[data-theme="light"] .readme-rendered-body a { color: #0969da; }
+.readme-rendered-body hr { border: none; border-top: 1px solid #30363d; margin: 24px 0; }
+.readme-full-frame[data-theme="light"] .readme-rendered-body hr { border-top-color: #d0d7de; }
+.readme-rendered-body blockquote { border-left: 4px solid #30363d; padding: 0 16px; color: #8b949e; margin: 0 0 14px; }
+.readme-rendered-body img { max-width: 100%; border-radius: 8px; }
+.readme-rendered-body table { border-collapse: collapse; width: 100%; margin-bottom: 14px; }
+.readme-rendered-body th, .readme-rendered-body td { border: 1px solid #30363d; padding: 6px 12px; text-align: left; }
+.readme-rendered-body th { background: #161b22; font-weight: 600; }
+.readme-full-frame[data-theme="light"] .readme-rendered-body th { background: #f6f8fa; }
+.readme-full-frame[data-theme="light"] .readme-rendered-body th,
+.readme-full-frame[data-theme="light"] .readme-rendered-body td { border-color: #d0d7de; }
+.readme-center { text-align: center; }
 
-.drawer-tabs {
-  display: flex;
-  border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
+/* Preview toolbar tabs for readme mode */
+.preview-view-tabs { display: flex; gap: 2px; }
+.preview-view-tab {
+  padding: 5px 12px; background: transparent; border: 1px solid var(--border);
+  color: var(--text-secondary); border-radius: var(--radius-md); font-size: 11.5px; cursor: pointer; transition: var(--transition);
 }
-.drawer-tab {
-  padding: 7px 14px;
-  background: transparent;
-  color: var(--text-secondary);
-  border: none;
-  border-bottom: 2px solid transparent;
-  font-size: 12px;
-  cursor: pointer;
-  transition: var(--transition);
-  margin-bottom: -1px;
-}
+.preview-view-tab:hover { color: var(--text-primary); background: var(--bg-hover); }
+.preview-view-tab.active { color: var(--accent-blue); border-color: var(--accent-blue); background: rgba(88,166,255,.08); font-weight: 600; }
+
+/* ── EXPORT DRAWER ── */
+.export-drawer { border-top: 1px solid var(--border); background: var(--bg-panel); display: flex; flex-direction: column; max-height: 200px; flex-shrink: 0; }
+.drawer-tabs { display: flex; border-bottom: 1px solid var(--border); flex-shrink: 0; overflow-x: auto; }
+.drawer-tab { padding: 7px 14px; background: transparent; color: var(--text-secondary); border: none; border-bottom: 2px solid transparent; font-size: 12px; cursor: pointer; transition: var(--transition); margin-bottom: -1px; white-space: nowrap; }
 .drawer-tab:hover { color: var(--text-primary); }
 .drawer-tab.active { color: var(--accent-blue); border-bottom-color: var(--accent-blue); font-weight: 600; }
+.drawer-tab.readme-tab-btn { color: var(--accent-green); }
+.drawer-tab.readme-tab-btn.active { color: var(--accent-green); border-bottom-color: var(--accent-green); }
+.drawer-content { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+.code-output { flex: 1; font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); padding: 10px 14px; overflow: auto; white-space: pre-wrap; word-break: break-all; outline: none; line-height: 1.6; background: var(--bg-input); border: none; user-select: text; }
+.drawer-actions { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-left: 1px solid var(--border); flex-shrink: 0; justify-content: center; }
 
-.drawer-content {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
+/* ── README SECTION LIST (left panel, readme mode) ── */
+.readme-type-switcher { display: flex; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; margin-bottom: 12px; }
+.readme-type-btn { flex: 1; padding: 7px 10px; background: transparent; color: var(--text-secondary); border: none; border-right: 1px solid var(--border); font-size: 12px; cursor: pointer; transition: var(--transition); font-weight: 500; }
+.readme-type-btn:last-child { border-right: none; }
+.readme-type-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+.readme-type-btn.active { background: rgba(88,166,255,.12); color: var(--accent-blue); font-weight: 600; }
+
+.section-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.section-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 8px; background: var(--bg-hover);
+  border: 1.5px solid var(--border-muted); border-radius: var(--radius-md);
+  cursor: pointer; transition: var(--transition); user-select: none;
 }
+.section-item:hover { border-color: var(--border); }
+.section-item.active { border-color: var(--accent-blue); background: rgba(88,166,255,.08); }
+.section-item.disabled { opacity: .45; }
+.section-drag { color: var(--text-muted); cursor: grab; display: flex; flex-direction: column; gap: 2px; padding: 2px; }
+.section-drag:active { cursor: grabbing; }
+.section-drag span { display: block; width: 12px; height: 1.5px; background: currentColor; border-radius: 1px; }
+.section-toggle { flex-shrink: 0; }
+.section-name { flex: 1; font-size: 12px; font-weight: 500; color: var(--text-primary); }
+.section-emoji { font-size: 14px; flex-shrink: 0; }
+.section-item.dragging { opacity: .4; border-style: dashed; }
+.section-item.drag-over { border-color: var(--accent-blue); background: rgba(88,166,255,.12); }
+.btn-add-section { width: 100%; padding: 7px; background: transparent; border: 1px dashed var(--border); border-radius: var(--radius-md); color: var(--text-muted); font-size: 12px; cursor: pointer; transition: var(--transition); }
+.btn-add-section:hover { border-color: var(--accent-blue); color: var(--accent-blue); background: rgba(88,166,255,.05); }
 
-.code-output {
-  flex: 1;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-secondary);
-  padding: 10px 14px;
-  overflow: auto;
-  white-space: pre-wrap;
-  word-break: break-all;
-  outline: none;
-  line-height: 1.6;
-  background: var(--bg-input);
-  border: none;
-  user-select: text;
-}
+/* ── README SECTION EDITOR (right panel, readme mode) ── */
+.section-editor-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-muted); }
+.section-editor-emoji { font-size: 20px; }
+.section-editor-title { flex: 1; font-size: 13px; font-weight: 600; }
+.section-editor-empty { text-align: center; padding: 32px 16px; color: var(--text-muted); font-size: 12px; line-height: 1.6; }
+.section-editor-empty svg { opacity: .3; margin-bottom: 10px; }
+.field-label { font-size: 11px; font-weight: 600; color: var(--text-secondary); margin-bottom: 5px; display: block; }
+.field-hint { font-size: 10.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
+.markdown-toolbar { display: flex; gap: 2px; margin-bottom: 4px; flex-wrap: wrap; }
+.md-btn { padding: 3px 7px; background: var(--bg-hover); border: 1px solid var(--border); border-radius: 3px; color: var(--text-secondary); font-size: 11px; font-family: var(--font-mono); cursor: pointer; transition: var(--transition); }
+.md-btn:hover { color: var(--text-primary); border-color: var(--accent-blue); }
+.project-fields { display: flex; flex-direction: column; gap: 8px; }
+.project-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.link-row { display: flex; gap: 6px; align-items: center; }
+.link-row .text-input { flex: 1; }
+.links-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 6px; }
+.link-item { display: flex; align-items: center; gap: 6px; padding: 5px 8px; background: var(--bg-hover); border-radius: var(--radius-md); border: 1px solid var(--border-muted); font-size: 11.5px; }
+.link-item-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--accent-blue); }
 
-.drawer-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 10px;
-  border-left: 1px solid var(--border);
-  flex-shrink: 0;
-  justify-content: center;
-}
-
-/* ══════════════════════════════════════════
-   BADGES
-══════════════════════════════════════════ */
+/* ── BADGES ── */
 .badge-search-wrap { margin-bottom: 8px; }
-
-.badge-quick-add {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 10px;
-  max-height: 120px;
-  overflow-y: auto;
-}
-
-.badge-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 8px 3px 5px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  border: 1.5px solid transparent;
-  transition: var(--transition);
-  white-space: nowrap;
-  user-select: none;
-}
-.badge-pill .badge-dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
+.badge-quick-add { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; max-height: 120px; overflow-y: auto; }
+.badge-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px 3px 5px; border-radius: 20px; font-size: 11px; font-weight: 600; cursor: pointer; border: 1.5px solid transparent; transition: var(--transition); white-space: nowrap; user-select: none; }
+.badge-pill .badge-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 .badge-pill:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,.3); }
 .badge-pill.added { opacity: .4; cursor: default; }
-
-.badge-custom-wrap {
-  background: var(--bg-hover);
-  border-radius: var(--radius-md);
-  padding: 10px;
-  margin-bottom: 10px;
-  border: 1px solid var(--border-muted);
-}
-
-.badge-count {
-  background: var(--accent-blue);
-  color: #fff;
-  border-radius: 20px;
-  padding: 1px 6px;
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.badge-list {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.empty-state {
-  font-size: 11px;
-  color: var(--text-muted);
-  text-align: center;
-  padding: 12px;
-}
-
-.active-badge-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 8px;
-  background: var(--bg-hover);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-muted);
-  font-size: 11.5px;
-}
-.active-badge-item .badge-preview {
-  flex: 1;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-.active-badge-item .badge-remove {
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  padding: 2px;
-  border-radius: 3px;
-  display: flex;
-  align-items: center;
-  font-size: 14px;
-  line-height: 1;
-  transition: var(--transition);
-}
+.badge-custom-wrap { background: var(--bg-hover); border-radius: var(--radius-md); padding: 10px; margin-bottom: 10px; border: 1px solid var(--border-muted); }
+.badge-count { background: var(--accent-blue); color: #fff; border-radius: 20px; padding: 1px 6px; font-size: 10px; font-weight: 700; }
+.badge-list { display: flex; flex-direction: column; gap: 4px; }
+.empty-state { font-size: 11px; color: var(--text-muted); text-align: center; padding: 12px; }
+.active-badge-item { display: flex; align-items: center; gap: 8px; padding: 5px 8px; background: var(--bg-hover); border-radius: var(--radius-md); border: 1px solid var(--border-muted); font-size: 11.5px; }
+.active-badge-item .badge-preview { flex: 1; font-weight: 600; color: var(--text-primary); }
+.active-badge-item .badge-remove { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 2px; border-radius: 3px; display: flex; align-items: center; font-size: 14px; line-height: 1; transition: var(--transition); }
 .active-badge-item .badge-remove:hover { color: var(--accent-pink); background: rgba(247,120,186,.1); }
+.readme-badge-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px 3px 7px; border-radius: 20px; font-size: 11px; font-weight: 600; user-select: none; }
 
-/* Badge display in README */
-.readme-badge-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 10px 3px 7px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 600;
-  user-select: none;
-}
-
-/* ══════════════════════════════════════════
-   TOAST
-══════════════════════════════════════════ */
-.toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(80px);
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  color: var(--text-primary);
-  padding: 10px 20px;
-  border-radius: var(--radius-lg);
-  font-size: 13px;
-  font-weight: 500;
-  box-shadow: var(--shadow-md);
-  transition: transform .3s cubic-bezier(.34,1.56,.64,1), opacity .3s;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 1000;
-  white-space: nowrap;
-}
-.toast.show {
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;
-}
+/* ── TOAST ── */
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--bg-panel); border: 1px solid var(--border); color: var(--text-primary); padding: 10px 20px; border-radius: var(--radius-lg); font-size: 13px; font-weight: 500; box-shadow: var(--shadow-md); transition: transform .3s cubic-bezier(.34,1.56,.64,1), opacity .3s; opacity: 0; pointer-events: none; z-index: 1000; white-space: nowrap; }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 .toast.success { border-color: var(--accent-green); color: var(--accent-green); }
 .toast.error   { border-color: var(--accent-pink); color: var(--accent-pink); }
 
-/* ══════════════════════════════════════════
-   RESPONSIVE COLLAPSE
-══════════════════════════════════════════ */
-@media (max-width: 1100px) {
-  :root { --panel-width: 260px; }
-}
-
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) { :root { --panel-width: 260px; } }
 @media (max-width: 860px) {
-  .studio {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr auto;
-    overflow-y: auto;
-  }
-  .panel-left, .panel-right {
-    border: none;
-    border-bottom: 1px solid var(--border);
-  }
-  .panel-left .panel-scroll,
-  .panel-right .panel-scroll {
-    max-height: 320px;
-  }
-  .panel-center {
-    display: flex;
-    flex-direction: column;
-  }
+  .studio { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; overflow-y: auto; }
+  .panel-left, .panel-right { border: none; border-bottom: 1px solid var(--border); }
+  .panel-left .panel-scroll, .panel-right .panel-scroll { max-height: 320px; }
+  .panel-center { display: flex; flex-direction: column; }
   .readme-frame-wrapper { padding: 12px; }
   .readme-body { padding: 16px; }
-  .brand-tag { display: none; }
+  .brand-tag, .header-center { display: none; }
 }
-
-/* ── Utility ── */
-.visually-hidden {
-  position: absolute; width: 1px; height: 1px;
-  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
-}
-
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 </style>
 </head>
 <body>
 
-<!-- ══════════════════════════════════════════
-     HEADER
-══════════════════════════════════════════ -->
+<!-- HEADER -->
 <header class="app-header">
   <div class="header-brand">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <rect x="2" y="6" width="20" height="12" rx="3" fill="none" stroke="#58a6ff" stroke-width="1.5"/>
       <rect x="5" y="9" width="6" height="2" rx="1" fill="#58a6ff"/>
       <rect x="5" y="13" width="4" height="1.5" rx="0.75" fill="#8b949e"/>
@@ -872,6 +450,20 @@ button { cursor: pointer; border: none; outline: none; transition: var(--transit
     <span class="brand-name">BannerForge</span>
     <span class="brand-tag">GitHub README Studio</span>
   </div>
+
+  <div class="header-center">
+    <div class="mode-switcher" id="mode-switcher">
+      <button class="mode-btn active" data-mode="banner" id="mode-banner">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
+        Banner Studio
+      </button>
+      <button class="mode-btn" data-mode="readme" id="mode-readme">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        README Builder
+      </button>
+    </div>
+  </div>
+
   <div class="header-actions">
     <button class="btn-ghost" id="btn-randomize" title="Randomize Design (R)">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
@@ -885,129 +477,142 @@ button { cursor: pointer; border: none; outline: none; transition: var(--transit
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       Export SVG
     </button>
+    <button class="btn-primary green" id="btn-export-readme" style="display:none">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download README
+    </button>
   </div>
 </header>
 
-<!-- ══════════════════════════════════════════
-     MAIN STUDIO LAYOUT
-══════════════════════════════════════════ -->
+<!-- MAIN STUDIO -->
 <main class="studio">
 
   <!-- ─── LEFT PANEL ─── -->
-  <aside class="panel panel-left" id="panel-left">
+  <aside class="panel panel-left">
     <div class="panel-scroll">
 
-      <!-- Templates -->
-      <section class="panel-section">
-        <h3 class="section-label">Quick-Start Templates</h3>
-        <div class="templates-grid" id="templates-grid">
-          <!-- Injected by JS -->
-        </div>
-      </section>
+      <!-- BANNER MODE panels -->
+      <div id="left-banner-panels">
+        <section class="panel-section">
+          <h3 class="section-label">Quick-Start Templates</h3>
+          <div class="templates-grid" id="templates-grid"></div>
+        </section>
+        <section class="panel-section">
+          <h3 class="section-label">Dimensions</h3>
+          <div class="control-row">
+            <label class="control-label">Width <span class="val-display" id="val-width">850px</span></label>
+            <input type="range" class="slider" id="ctrl-width" min="600" max="1200" value="850" step="10">
+          </div>
+          <div class="control-row">
+            <label class="control-label">Height <span class="val-display" id="val-height">240px</span></label>
+            <input type="range" class="slider" id="ctrl-height" min="150" max="400" value="240" step="5">
+          </div>
+          <div class="control-row">
+            <label class="control-label">Border Radius <span class="val-display" id="val-radius">12px</span></label>
+            <input type="range" class="slider" id="ctrl-radius" min="0" max="32" value="12" step="1">
+          </div>
+          <div class="control-row row-inline">
+            <label class="control-label">Border</label>
+            <div class="inline-controls">
+              <input type="checkbox" class="toggle" id="ctrl-border" checked>
+              <input type="color" class="color-pick" id="ctrl-border-color" value="#30363d">
+            </div>
+          </div>
+        </section>
+        <section class="panel-section">
+          <h3 class="section-label">Content</h3>
+          <div class="control-row">
+            <label class="control-label">Title</label>
+            <input type="text" class="text-input" id="ctrl-title" value="Hello, World 👋" maxlength="80">
+          </div>
+          <div class="control-row">
+            <label class="control-label">Subtitle / Tagline</label>
+            <input type="text" class="text-input" id="ctrl-subtitle" value="Building open source software that matters" maxlength="120">
+          </div>
+          <div class="control-row">
+            <label class="control-label">Eyebrow Pill</label>
+            <input type="text" class="text-input" id="ctrl-eyebrow" value="✨ Open to Collaborations" maxlength="60">
+          </div>
+          <div class="control-row row-inline">
+            <label class="control-label">Show Eyebrow</label>
+            <input type="checkbox" class="toggle" id="ctrl-eyebrow-show" checked>
+          </div>
+        </section>
+        <section class="panel-section">
+          <h3 class="section-label">Typography</h3>
+          <div class="control-row">
+            <label class="control-label">Font Family</label>
+            <select class="select-input" id="ctrl-font">
+              <option value="system">System Sans</option>
+              <option value="geometric">Geometric Modern</option>
+              <option value="serif">Classic Serif</option>
+              <option value="mono">Monospace</option>
+              <option value="retro">Retro Display</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label class="control-label">Title Size <span class="val-display" id="val-title-size">42px</span></label>
+            <input type="range" class="slider" id="ctrl-title-size" min="18" max="72" value="42" step="2">
+          </div>
+          <div class="control-row">
+            <label class="control-label">Subtitle Size <span class="val-display" id="val-sub-size">16px</span></label>
+            <input type="range" class="slider" id="ctrl-sub-size" min="10" max="28" value="16" step="1">
+          </div>
+          <div class="control-row">
+            <label class="control-label">Letter Spacing <span class="val-display" id="val-spacing">0px</span></label>
+            <input type="range" class="slider" id="ctrl-spacing" min="-2" max="8" value="0" step="0.5">
+          </div>
+          <div class="control-row">
+            <label class="control-label">Alignment</label>
+            <div class="btn-group" id="ctrl-align">
+              <button class="btn-seg" data-val="left">Left</button>
+              <button class="btn-seg active" data-val="center">Center</button>
+              <button class="btn-seg" data-val="right">Right</button>
+            </div>
+          </div>
+          <div class="control-row">
+            <label class="control-label">Title Color</label>
+            <div class="color-row">
+              <input type="color" class="color-pick" id="ctrl-title-color" value="#ffffff">
+              <input type="text" class="color-hex" id="ctrl-title-color-hex" value="#ffffff" maxlength="7">
+            </div>
+          </div>
+          <div class="control-row">
+            <label class="control-label">Subtitle Color</label>
+            <div class="color-row">
+              <input type="color" class="color-pick" id="ctrl-sub-color" value="#8b949e">
+              <input type="text" class="color-hex" id="ctrl-sub-color-hex" value="#8b949e" maxlength="7">
+            </div>
+          </div>
+          <div class="control-row">
+            <label class="control-label">Text Animation</label>
+            <select class="select-input" id="ctrl-text-anim">
+              <option value="none">None</option>
+              <option value="typewriter">Typewriter Cursor</option>
+              <option value="fadeup">Smooth Fade-Up</option>
+              <option value="neonpulse">Neon Pulse</option>
+              <option value="shimmer">Gradient Shimmer</option>
+            </select>
+          </div>
+        </section>
+      </div>
 
-      <!-- Dimensions -->
-      <section class="panel-section">
-        <h3 class="section-label">Dimensions</h3>
-        <div class="control-row">
-          <label class="control-label">Width <span class="val-display" id="val-width">850px</span></label>
-          <input type="range" class="slider" id="ctrl-width" min="600" max="1200" value="850" step="10">
-        </div>
-        <div class="control-row">
-          <label class="control-label">Height <span class="val-display" id="val-height">240px</span></label>
-          <input type="range" class="slider" id="ctrl-height" min="150" max="400" value="240" step="5">
-        </div>
-        <div class="control-row">
-          <label class="control-label">Border Radius <span class="val-display" id="val-radius">12px</span></label>
-          <input type="range" class="slider" id="ctrl-radius" min="0" max="32" value="12" step="1">
-        </div>
-        <div class="control-row row-inline">
-          <label class="control-label">Border</label>
-          <div class="inline-controls">
-            <input type="checkbox" class="toggle" id="ctrl-border" checked>
-            <input type="color" class="color-pick" id="ctrl-border-color" value="#30363d">
+      <!-- README MODE panel -->
+      <div id="left-readme-panels" style="display:none">
+        <section class="panel-section">
+          <h3 class="section-label">README Type</h3>
+          <div class="readme-type-switcher">
+            <button class="readme-type-btn active" data-type="profile" id="readme-type-profile">👤 Profile</button>
+            <button class="readme-type-btn" data-type="project" id="readme-type-project">📦 Project</button>
           </div>
-        </div>
-      </section>
-
-      <!-- Content / Typography -->
-      <section class="panel-section">
-        <h3 class="section-label">Content</h3>
-        <div class="control-row">
-          <label class="control-label">Title</label>
-          <input type="text" class="text-input" id="ctrl-title" value="Hello, World 👋" maxlength="80">
-        </div>
-        <div class="control-row">
-          <label class="control-label">Subtitle / Tagline</label>
-          <input type="text" class="text-input" id="ctrl-subtitle" value="Building open source software that matters" maxlength="120">
-        </div>
-        <div class="control-row">
-          <label class="control-label">Eyebrow Pill</label>
-          <input type="text" class="text-input" id="ctrl-eyebrow" value="✨ Open to Collaborations" maxlength="60">
-        </div>
-        <div class="control-row row-inline">
-          <label class="control-label">Show Eyebrow</label>
-          <input type="checkbox" class="toggle" id="ctrl-eyebrow-show" checked>
-        </div>
-      </section>
-
-      <!-- Typography -->
-      <section class="panel-section">
-        <h3 class="section-label">Typography</h3>
-        <div class="control-row">
-          <label class="control-label">Font Family</label>
-          <select class="select-input" id="ctrl-font">
-            <option value="system">System Sans</option>
-            <option value="geometric">Geometric Modern</option>
-            <option value="serif">Classic Serif</option>
-            <option value="mono">Monospace</option>
-            <option value="retro">Retro Display</option>
-          </select>
-        </div>
-        <div class="control-row">
-          <label class="control-label">Title Size <span class="val-display" id="val-title-size">42px</span></label>
-          <input type="range" class="slider" id="ctrl-title-size" min="18" max="72" value="42" step="2">
-        </div>
-        <div class="control-row">
-          <label class="control-label">Subtitle Size <span class="val-display" id="val-sub-size">16px</span></label>
-          <input type="range" class="slider" id="ctrl-sub-size" min="10" max="28" value="16" step="1">
-        </div>
-        <div class="control-row">
-          <label class="control-label">Letter Spacing <span class="val-display" id="val-spacing">0px</span></label>
-          <input type="range" class="slider" id="ctrl-spacing" min="-2" max="8" value="0" step="0.5">
-        </div>
-        <div class="control-row">
-          <label class="control-label">Alignment</label>
-          <div class="btn-group" id="ctrl-align">
-            <button class="btn-seg" data-val="left">Left</button>
-            <button class="btn-seg active" data-val="center">Center</button>
-            <button class="btn-seg" data-val="right">Right</button>
-          </div>
-        </div>
-        <div class="control-row">
-          <label class="control-label">Title Color</label>
-          <div class="color-row">
-            <input type="color" class="color-pick" id="ctrl-title-color" value="#ffffff">
-            <input type="text" class="color-hex" id="ctrl-title-color-hex" value="#ffffff" maxlength="7">
-          </div>
-        </div>
-        <div class="control-row">
-          <label class="control-label">Subtitle Color</label>
-          <div class="color-row">
-            <input type="color" class="color-pick" id="ctrl-sub-color" value="#8b949e">
-            <input type="text" class="color-hex" id="ctrl-sub-color-hex" value="#8b949e" maxlength="7">
-          </div>
-        </div>
-        <div class="control-row">
-          <label class="control-label">Text Animation</label>
-          <select class="select-input" id="ctrl-text-anim">
-            <option value="none">None</option>
-            <option value="typewriter">Typewriter Cursor</option>
-            <option value="fadeup">Smooth Fade-Up</option>
-            <option value="neonpulse">Neon Pulse</option>
-            <option value="shimmer">Gradient Shimmer</option>
-          </select>
-        </div>
-      </section>
+          <div style="font-size:11px;color:var(--text-muted);line-height:1.5;">Toggle sections on/off, drag to reorder.</div>
+        </section>
+        <section class="panel-section">
+          <h3 class="section-label">Sections</h3>
+          <div class="section-list" id="section-list"></div>
+          <button class="btn-add-section" id="btn-add-section">+ Add custom section</button>
+        </section>
+      </div>
 
     </div>
   </aside>
@@ -1015,74 +620,113 @@ button { cursor: pointer; border: none; outline: none; transition: var(--transit
   <!-- ─── CENTER PANEL ─── -->
   <section class="panel panel-center" id="panel-center">
 
-    <!-- GitHub theme toggle + mock README frame -->
-    <div class="preview-toolbar">
-      <div class="github-toggle">
-        <button class="gh-theme-btn active" id="gh-dark" data-theme="dark">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          Dark
-        </button>
-        <button class="gh-theme-btn" id="gh-light" data-theme="light">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          Light
-        </button>
-      </div>
-      <span class="preview-label">Live Preview</span>
-      <div class="zoom-controls">
-        <button class="btn-ghost btn-sm" id="btn-zoom-out">−</button>
-        <span class="zoom-val" id="zoom-display">75%</span>
-        <button class="btn-ghost btn-sm" id="btn-zoom-in">+</button>
-      </div>
-    </div>
-
-    <!-- Mock README frame -->
-    <div class="readme-frame-wrapper" id="readme-frame-wrapper">
-      <div class="readme-frame" id="readme-frame" data-theme="dark">
-        <div class="readme-topbar">
-          <div class="readme-breadcrumb">
-            <span class="readme-repo-icon">📁</span>
-            <span>username</span><span class="sep">/</span><span class="bold">repository</span>
-          </div>
-          <span class="readme-tab">README.md</span>
+    <!-- BANNER MODE view -->
+    <div class="panel-view active" id="view-banner">
+      <div class="preview-toolbar">
+        <div class="github-toggle">
+          <button class="gh-theme-btn active" id="gh-dark" data-theme="dark">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            Dark
+          </button>
+          <button class="gh-theme-btn" id="gh-light" data-theme="light">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            Light
+          </button>
         </div>
-        <div class="readme-body">
-          <div class="banner-preview-area" id="banner-preview-area">
-            <!-- SVG rendered here -->
-            <div id="svg-container"></div>
+        <span class="preview-label">Banner Preview</span>
+        <div class="zoom-controls">
+          <button class="btn-ghost btn-sm" id="btn-zoom-out">−</button>
+          <span class="zoom-val" id="zoom-display">75%</span>
+          <button class="btn-ghost btn-sm" id="btn-zoom-in">+</button>
+        </div>
+      </div>
+      <div class="readme-frame-wrapper">
+        <div class="readme-frame" id="readme-frame" data-theme="dark">
+          <div class="readme-topbar">
+            <div class="readme-breadcrumb">
+              <span class="readme-repo-icon">📁</span>
+              <span>username</span><span class="sep">/</span><span class="bold">repository</span>
+            </div>
+            <span class="readme-tab">README.md</span>
           </div>
-          <div class="badge-row-preview" id="badge-row-preview">
-            <!-- Badge pills rendered here -->
-          </div>
-          <div class="readme-placeholder-text">
-            <div class="readme-line wide"></div>
-            <div class="readme-line medium"></div>
-            <div class="readme-line short"></div>
-            <div class="readme-line wide"></div>
-            <div class="readme-line medium"></div>
+          <div class="readme-body">
+            <div class="banner-preview-area" id="banner-preview-area">
+              <div id="svg-container"></div>
+            </div>
+            <div class="badge-row-preview" id="badge-row-preview"></div>
+            <div class="readme-placeholder-text">
+              <div class="readme-line wide"></div>
+              <div class="readme-line medium"></div>
+              <div class="readme-line short"></div>
+              <div class="readme-line wide"></div>
+              <div class="readme-line medium"></div>
+            </div>
           </div>
         </div>
       </div>
+      <div class="export-drawer">
+        <div class="drawer-tabs">
+          <button class="drawer-tab active" data-tab="markdown">Markdown</button>
+          <button class="drawer-tab" data-tab="svg-code">SVG Code</button>
+          <button class="drawer-tab" data-tab="data-uri">Data URI</button>
+          <button class="drawer-tab" data-tab="html">HTML</button>
+          <button class="drawer-tab readme-tab-btn" data-tab="readme-full">README.md ✦</button>
+        </div>
+        <div class="drawer-content">
+          <pre class="code-output" id="code-output" tabindex="0"></pre>
+          <div class="drawer-actions">
+            <button class="btn-ghost btn-sm" id="btn-copy-code">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+            <button class="btn-ghost btn-sm" id="btn-export-png">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              PNG 2×
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- Export Code Drawer -->
-    <div class="export-drawer" id="export-drawer">
-      <div class="drawer-tabs">
-        <button class="drawer-tab active" data-tab="markdown">Markdown</button>
-        <button class="drawer-tab" data-tab="svg-code">SVG Code</button>
-        <button class="drawer-tab" data-tab="data-uri">Data URI</button>
-        <button class="drawer-tab" data-tab="html">HTML</button>
-      </div>
-      <div class="drawer-content">
-        <pre class="code-output" id="code-output" tabindex="0"></pre>
-        <div class="drawer-actions">
-          <button class="btn-ghost btn-sm" id="btn-copy-code">
+    <!-- README MODE view -->
+    <div class="panel-view" id="view-readme">
+      <div class="preview-toolbar">
+        <div class="github-toggle">
+          <button class="gh-theme-btn active" id="gh-dark-readme" data-theme="dark">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            Dark
+          </button>
+          <button class="gh-theme-btn" id="gh-light-readme" data-theme="light">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/></svg>
+            Light
+          </button>
+        </div>
+        <div class="preview-view-tabs">
+          <button class="preview-view-tab active" data-view="rendered" id="readme-view-rendered">Rendered</button>
+          <button class="preview-view-tab" data-view="raw" id="readme-view-raw">Raw Markdown</button>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn-ghost btn-sm" id="btn-copy-readme">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            Copy
+            Copy MD
           </button>
-          <button class="btn-ghost btn-sm" id="btn-export-png">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            PNG 2×
-          </button>
+        </div>
+      </div>
+      <div class="readme-frame-wrapper" id="readme-full-wrapper">
+        <!-- Rendered view -->
+        <div class="readme-full-frame" id="readme-full-frame" data-theme="dark">
+          <div class="readme-full-topbar">
+            <div class="readme-breadcrumb">
+              <span class="readme-repo-icon">📁</span>
+              <span id="readme-repo-display">username</span><span class="sep">/</span><span class="bold" id="readme-name-display">repository</span>
+            </div>
+            <span class="readme-tab">README.md</span>
+          </div>
+          <div class="readme-rendered-body" id="readme-rendered-body"></div>
+        </div>
+        <!-- Raw view -->
+        <div style="width:100%;max-width:820px;display:none;" id="readme-raw-wrap">
+          <pre class="code-output" id="readme-raw-output" tabindex="0" style="max-height:none;min-height:400px;border-radius:var(--radius-lg);border:1px solid var(--border);"></pre>
         </div>
       </div>
     </div>
@@ -1090,400 +734,284 @@ button { cursor: pointer; border: none; outline: none; transition: var(--transit
   </section>
 
   <!-- ─── RIGHT PANEL ─── -->
-  <aside class="panel panel-right" id="panel-right">
+  <aside class="panel panel-right">
     <div class="panel-scroll">
 
-      <!-- Background -->
-      <section class="panel-section">
-        <h3 class="section-label">Background</h3>
-        <div class="control-row">
-          <label class="control-label">Fill Mode</label>
-          <select class="select-input" id="ctrl-fill-mode">
-            <option value="solid">Solid Color</option>
-            <option value="linear" selected>Linear Gradient</option>
-            <option value="radial">Radial Gradient</option>
-            <option value="animated">Animated Gradient</option>
-          </select>
-        </div>
-        <div class="control-row" id="solid-row" style="display:none">
-          <label class="control-label">Color</label>
-          <div class="color-row">
-            <input type="color" class="color-pick" id="ctrl-solid-color" value="#161b22">
-            <input type="text" class="color-hex" id="ctrl-solid-hex" value="#161b22" maxlength="7">
-          </div>
-        </div>
-        <div id="gradient-rows">
+      <!-- BANNER MODE right panels -->
+      <div id="right-banner-panels">
+        <section class="panel-section">
+          <h3 class="section-label">Background</h3>
           <div class="control-row">
-            <label class="control-label">Color Stop 1</label>
-            <div class="color-row">
-              <input type="color" class="color-pick" id="ctrl-grad1" value="#0d1117">
-              <input type="text" class="color-hex" id="ctrl-grad1-hex" value="#0d1117" maxlength="7">
-            </div>
-          </div>
-          <div class="control-row">
-            <label class="control-label">Color Stop 2</label>
-            <div class="color-row">
-              <input type="color" class="color-pick" id="ctrl-grad2" value="#161b22">
-              <input type="text" class="color-hex" id="ctrl-grad2-hex" value="#161b22" maxlength="7">
-            </div>
-          </div>
-          <div class="control-row">
-            <label class="control-label">Color Stop 3</label>
-            <div class="color-row">
-              <input type="color" class="color-pick" id="ctrl-grad3" value="#1f2937">
-              <input type="text" class="color-hex" id="ctrl-grad3-hex" value="#1f2937" maxlength="7">
-            </div>
-          </div>
-          <div class="control-row" id="angle-row">
-            <label class="control-label">Angle <span class="val-display" id="val-angle">135°</span></label>
-            <input type="range" class="slider" id="ctrl-angle" min="0" max="360" value="135" step="5">
-          </div>
-        </div>
-      </section>
-
-      <!-- Pattern Overlay -->
-      <section class="panel-section">
-        <h3 class="section-label">Pattern Overlay</h3>
-        <div class="control-row">
-          <label class="control-label">Pattern</label>
-          <select class="select-input" id="ctrl-pattern">
-            <option value="none">None</option>
-            <option value="dots">Dot Matrix</option>
-            <option value="grid">Cyber Grid</option>
-            <option value="stripes">Diagonal Stripes</option>
-            <option value="circuit">Circuit Nodes</option>
-            <option value="bokeh">Floating Bokeh</option>
-          </select>
-        </div>
-        <div class="control-row">
-          <label class="control-label">Opacity <span class="val-display" id="val-pattern-opacity">20%</span></label>
-          <input type="range" class="slider" id="ctrl-pattern-opacity" min="0" max="100" value="20" step="5">
-        </div>
-      </section>
-
-      <!-- Wave Decoration -->
-      <section class="panel-section">
-        <h3 class="section-label">Wave Decoration</h3>
-        <div class="control-row row-inline">
-          <label class="control-label">Enable Waves</label>
-          <input type="checkbox" class="toggle" id="ctrl-wave" checked>
-        </div>
-        <div class="control-row">
-          <label class="control-label">Wave Style</label>
-          <select class="select-input" id="ctrl-wave-style">
-            <option value="single">Single Layer</option>
-            <option value="double">Double Layer</option>
-          </select>
-        </div>
-        <div class="control-row">
-          <label class="control-label">Wave Color</label>
-          <div class="color-row">
-            <input type="color" class="color-pick" id="ctrl-wave-color" value="#58a6ff">
-            <input type="text" class="color-hex" id="ctrl-wave-hex" value="#58a6ff" maxlength="7">
-          </div>
-        </div>
-        <div class="control-row">
-          <label class="control-label">Wave Position</label>
-          <div class="btn-group" id="ctrl-wave-pos">
-            <button class="btn-seg active" data-val="bottom">Bottom</button>
-            <button class="btn-seg" data-val="top">Top</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Badge Builder -->
-      <section class="panel-section">
-        <h3 class="section-label">Tech Stack Badges</h3>
-        <div class="badge-search-wrap">
-          <input type="text" class="text-input" id="badge-search" placeholder="Search badges…">
-        </div>
-        <div class="badge-quick-add" id="badge-quick-add">
-          <!-- Injected by JS -->
-        </div>
-        <div class="badge-custom-wrap">
-          <h4 class="subsection-label">Custom Badge</h4>
-          <div class="control-row">
-            <input type="text" class="text-input" id="badge-custom-label" placeholder="Label" maxlength="20">
-          </div>
-          <div class="control-row">
-            <input type="text" class="text-input" id="badge-custom-message" placeholder="Message" maxlength="30">
-          </div>
-          <div class="control-row row-inline">
-            <label class="control-label">Color</label>
-            <input type="color" class="color-pick" id="badge-custom-color" value="#58a6ff">
-          </div>
-          <div class="control-row">
-            <label class="control-label">Style</label>
-            <select class="select-input" id="badge-custom-style">
-              <option value="flat">Flat</option>
-              <option value="rounded">Rounded</option>
-              <option value="outline">Outline</option>
+            <label class="control-label">Fill Mode</label>
+            <select class="select-input" id="ctrl-fill-mode">
+              <option value="solid">Solid Color</option>
+              <option value="linear" selected>Linear Gradient</option>
+              <option value="radial">Radial Gradient</option>
+              <option value="animated">Animated Gradient</option>
             </select>
           </div>
-          <button class="btn-secondary full-width" id="btn-add-custom-badge">Add Badge</button>
-        </div>
-        <div class="active-badges" id="active-badges">
-          <h4 class="subsection-label">Active Badges <span class="badge-count" id="badge-count">0</span></h4>
-          <div class="badge-list" id="badge-list">
-            <p class="empty-state">No badges added yet</p>
+          <div class="control-row" id="solid-row" style="display:none">
+            <label class="control-label">Color</label>
+            <div class="color-row">
+              <input type="color" class="color-pick" id="ctrl-solid-color" value="#161b22">
+              <input type="text" class="color-hex" id="ctrl-solid-hex" value="#161b22" maxlength="7">
+            </div>
           </div>
+          <div id="gradient-rows">
+            <div class="control-row">
+              <label class="control-label">Color Stop 1</label>
+              <div class="color-row">
+                <input type="color" class="color-pick" id="ctrl-grad1" value="#0d1117">
+                <input type="text" class="color-hex" id="ctrl-grad1-hex" value="#0d1117" maxlength="7">
+              </div>
+            </div>
+            <div class="control-row">
+              <label class="control-label">Color Stop 2</label>
+              <div class="color-row">
+                <input type="color" class="color-pick" id="ctrl-grad2" value="#161b22">
+                <input type="text" class="color-hex" id="ctrl-grad2-hex" value="#161b22" maxlength="7">
+              </div>
+            </div>
+            <div class="control-row">
+              <label class="control-label">Color Stop 3</label>
+              <div class="color-row">
+                <input type="color" class="color-pick" id="ctrl-grad3" value="#1f2937">
+                <input type="text" class="color-hex" id="ctrl-grad3-hex" value="#1f2937" maxlength="7">
+              </div>
+            </div>
+            <div class="control-row" id="angle-row">
+              <label class="control-label">Angle <span class="val-display" id="val-angle">135°</span></label>
+              <input type="range" class="slider" id="ctrl-angle" min="0" max="360" value="135" step="5">
+            </div>
+          </div>
+        </section>
+        <section class="panel-section">
+          <h3 class="section-label">Pattern Overlay</h3>
+          <div class="control-row">
+            <label class="control-label">Pattern</label>
+            <select class="select-input" id="ctrl-pattern">
+              <option value="none">None</option>
+              <option value="dots">Dot Matrix</option>
+              <option value="grid">Cyber Grid</option>
+              <option value="stripes">Diagonal Stripes</option>
+              <option value="circuit">Circuit Nodes</option>
+              <option value="bokeh">Floating Bokeh</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label class="control-label">Opacity <span class="val-display" id="val-pattern-opacity">20%</span></label>
+            <input type="range" class="slider" id="ctrl-pattern-opacity" min="0" max="100" value="20" step="5">
+          </div>
+        </section>
+        <section class="panel-section">
+          <h3 class="section-label">Wave Decoration</h3>
+          <div class="control-row row-inline">
+            <label class="control-label">Enable Waves</label>
+            <input type="checkbox" class="toggle" id="ctrl-wave" checked>
+          </div>
+          <div class="control-row">
+            <label class="control-label">Wave Style</label>
+            <select class="select-input" id="ctrl-wave-style">
+              <option value="single">Single Layer</option>
+              <option value="double">Double Layer</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label class="control-label">Wave Color</label>
+            <div class="color-row">
+              <input type="color" class="color-pick" id="ctrl-wave-color" value="#58a6ff">
+              <input type="text" class="color-hex" id="ctrl-wave-hex" value="#58a6ff" maxlength="7">
+            </div>
+          </div>
+          <div class="control-row">
+            <label class="control-label">Wave Position</label>
+            <div class="btn-group" id="ctrl-wave-pos">
+              <button class="btn-seg active" data-val="bottom">Bottom</button>
+              <button class="btn-seg" data-val="top">Top</button>
+            </div>
+          </div>
+        </section>
+        <section class="panel-section">
+          <h3 class="section-label">Tech Stack Badges</h3>
+          <div class="badge-search-wrap">
+            <input type="text" class="text-input" id="badge-search" placeholder="Search badges…">
+          </div>
+          <div class="badge-quick-add" id="badge-quick-add"></div>
+          <div class="badge-custom-wrap">
+            <h4 class="subsection-label">Custom Badge</h4>
+            <div class="control-row"><input type="text" class="text-input" id="badge-custom-label" placeholder="Label" maxlength="20"></div>
+            <div class="control-row"><input type="text" class="text-input" id="badge-custom-message" placeholder="Message" maxlength="30"></div>
+            <div class="control-row row-inline">
+              <label class="control-label">Color</label>
+              <input type="color" class="color-pick" id="badge-custom-color" value="#58a6ff">
+            </div>
+            <div class="control-row">
+              <label class="control-label">Style</label>
+              <select class="select-input" id="badge-custom-style">
+                <option value="flat">Flat</option>
+                <option value="rounded">Rounded</option>
+                <option value="outline">Outline</option>
+              </select>
+            </div>
+            <button class="btn-secondary full-width" id="btn-add-custom-badge">Add Badge</button>
+          </div>
+          <div class="active-badges">
+            <h4 class="subsection-label">Active Badges <span class="badge-count" id="badge-count">0</span></h4>
+            <div class="badge-list" id="badge-list"><p class="empty-state">No badges added yet</p></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- README MODE right panel: section editor -->
+      <div id="right-readme-panels" style="display:none">
+        <div id="section-editor-container">
+          <div class="section-editor-empty" id="section-editor-empty">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:block;margin:0 auto 10px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Select a section on the left to edit its content.
+          </div>
+          <div id="section-editor-fields" style="display:none"></div>
         </div>
-      </section>
+      </div>
 
     </div>
   </aside>
 
 </main>
 
-<!-- Toast notification -->
 <div class="toast" id="toast" aria-live="polite"></div>
-
-<!-- Hidden canvas for PNG export -->
 <canvas id="export-canvas" style="display:none"></canvas>
 
 <script>
-/**
- * BannerForge — GitHub README Banner & Badge Studio
- * Vanilla ES6+, zero dependencies, pure SVG rendering
- */
-
 'use strict';
 
 /* ══════════════════════════════════════════
-   STATE MANAGEMENT
+   STATE
 ══════════════════════════════════════════ */
-
-/** Default application state */
 const DEFAULT_STATE = {
-  // Dimensions
   width: 850, height: 240, radius: 12,
   borderEnabled: true, borderColor: '#30363d',
-
-  // Content
   title: 'Hello, World 👋',
   subtitle: 'Building open source software that matters',
-  eyebrow: '✨ Open to Collaborations',
-  eyebrowShow: true,
-
-  // Typography
-  font: 'system',
-  titleSize: 42, subtitleSize: 16,
+  eyebrow: '✨ Open to Collaborations', eyebrowShow: true,
+  font: 'system', titleSize: 42, subtitleSize: 16,
   letterSpacing: 0, align: 'center',
-  titleColor: '#ffffff', subtitleColor: '#8b949e',
-  textAnim: 'none',
-
-  // Background
-  fillMode: 'linear',
-  solidColor: '#161b22',
-  grad1: '#0d1117', grad2: '#161b22', grad3: '#1f2937',
-  gradAngle: 135,
-
-  // Pattern
+  titleColor: '#ffffff', subtitleColor: '#8b949e', textAnim: 'none',
+  fillMode: 'linear', solidColor: '#161b22',
+  grad1: '#0d1117', grad2: '#161b22', grad3: '#1f2937', gradAngle: 135,
   pattern: 'none', patternOpacity: 20,
-
-  // Wave
-  waveEnabled: true, waveStyle: 'single',
-  waveColor: '#58a6ff', wavePos: 'bottom',
-
-  // Badges
+  waveEnabled: true, waveStyle: 'single', waveColor: '#58a6ff', wavePos: 'bottom',
   badges: [],
-
-  // UI
-  activeTemplate: null,
-  githubTheme: 'dark',
-  zoom: 75,
-  activeTab: 'markdown',
+  activeTemplate: null, githubTheme: 'dark', zoom: 75, activeTab: 'markdown',
+  // README builder
+  appMode: 'banner',
+  readmeType: 'profile',
+  readmeGithubTheme: 'dark',
+  readmeView: 'rendered',
+  activeSectionId: null,
+  sections: [],
 };
 
 let state = deepClone(DEFAULT_STATE);
 
-function deepClone(obj) {
-  return JSON.parse(JSON.stringify(obj));
+function deepClone(o) { return JSON.parse(JSON.stringify(o)); }
+
+/* ══════════════════════════════════════════
+   README SECTION DEFINITIONS
+══════════════════════════════════════════ */
+
+const SECTION_DEFS = {
+  intro:    { id: 'intro',    emoji: '👋', label: 'Intro / Bio',         fields: ['bio', 'location', 'currentWork', 'learning', 'funFact'] },
+  techstack:{ id: 'techstack',emoji: '🛠️', label: 'Tech Stack',          fields: ['techBody'] },
+  projects: { id: 'projects', emoji: '🚀', label: 'Featured Projects',    fields: ['projects'] },
+  install:  { id: 'install',  emoji: '📦', label: 'Installation & Usage', fields: ['installBody'] },
+  stats:    { id: 'stats',    emoji: '📊', label: 'Stats / Highlights',   fields: ['githubUser', 'statsTheme'] },
+  links:    { id: 'links',    emoji: '🔗', label: 'Links / Contact',      fields: ['links'] },
+  custom:   { id: 'custom',   emoji: '📝', label: 'Custom Section',       fields: ['customTitle', 'customBody'] },
+};
+
+const PROFILE_DEFAULTS = [
+  { defId:'intro',    enabled:true,  data:{ bio:'Hi! I\'m a software developer passionate about open source and building things that matter.', location:'San Francisco, CA 🌁', currentWork:'Building something exciting', learning:'Rust & WebAssembly', funFact:'I think debugging is the best part of coding.' } },
+  { defId:'techstack',enabled:true,  data:{ techBody:'' } },
+  { defId:'stats',    enabled:true,  data:{ githubUser:'', statsTheme:'dark' } },
+  { defId:'links',    enabled:true,  data:{ links:[] } },
+];
+
+const PROJECT_DEFAULTS = [
+  { defId:'intro',    enabled:true,  data:{ bio:'A brief description of what this project does and why it exists.', location:'', currentWork:'', learning:'', funFact:'' } },
+  { defId:'install',  enabled:true,  data:{ installBody:'```bash\n# Clone the repository\ngit clone https://github.com/username/repository.git\ncd repository\n\n# Install dependencies\nnpm install\n\n# Start development server\nnpm run dev\n```' } },
+  { defId:'projects', enabled:false, data:{ projects:[] } },
+  { defId:'links',    enabled:true,  data:{ links:[] } },
+];
+
+/** Build a fresh section object from a def ID */
+function makeSectionFromDef(defId, overrideData = {}) {
+  const def = SECTION_DEFS[defId] || SECTION_DEFS.custom;
+  const defaults = { bio:'', location:'', currentWork:'', learning:'', funFact:'', techBody:'', installBody:'', githubUser:'', statsTheme:'dark', projects:[], links:[], customTitle:'My Section', customBody:'Add your content here.' };
+  return {
+    id: defId + '_' + Date.now() + Math.random().toString(36).slice(2,6),
+    defId,
+    enabled: true,
+    data: Object.assign({}, defaults, overrideData),
+  };
+}
+
+/** Seed sections when switching readme type */
+function seedSections(type) {
+  const presets = type === 'project' ? PROJECT_DEFAULTS : PROFILE_DEFAULTS;
+  state.sections = presets.map(p => makeSectionFromDef(p.defId, p.data));
+  state.sections.forEach(s => { s.enabled = presets.find(p => p.defId === s.defId)?.enabled ?? true; });
+  state.activeSectionId = state.sections[0]?.id || null;
 }
 
 /* ══════════════════════════════════════════
-   TEMPLATES
+   TEMPLATES & BADGES (unchanged from v1)
 ══════════════════════════════════════════ */
-
 const TEMPLATES = [
-  {
-    id: 'cyberpunk',
-    name: 'Cyberpunk Terminal',
-    state: {
-      title: 'SYSTEM.INIT()',
-      subtitle: 'neon infrastructure // core systems online',
-      eyebrow: '⚡ STATUS: OPERATIONAL',
-      eyebrowShow: true,
-      font: 'mono', titleSize: 36, subtitleSize: 14,
-      letterSpacing: 2, align: 'left',
-      titleColor: '#00ff9d', subtitleColor: '#39d353',
-      textAnim: 'typewriter',
-      fillMode: 'linear',
-      grad1: '#0a0a0a', grad2: '#0d1117', grad3: '#0f1923',
-      gradAngle: 90,
-      pattern: 'grid', patternOpacity: 15,
-      waveEnabled: true, waveStyle: 'single', waveColor: '#00ff9d', wavePos: 'bottom',
-      borderEnabled: true, borderColor: '#00ff9d',
-      radius: 4,
-    },
-    thumb: { bg: ['#0a0a0a', '#0d1117'], accent: '#00ff9d', textColor: '#39d353' },
-  },
-  {
-    id: 'minimalist',
-    name: 'Minimalist Open-Source',
-    state: {
-      title: 'Open Source Project',
-      subtitle: 'Clean code, clear purpose.',
-      eyebrow: 'MIT Licensed',
-      eyebrowShow: true,
-      font: 'geometric', titleSize: 44, subtitleSize: 17,
-      letterSpacing: -0.5, align: 'center',
-      titleColor: '#e6edf3', subtitleColor: '#8b949e',
-      textAnim: 'fadeup',
-      fillMode: 'linear',
-      grad1: '#0d1117', grad2: '#161b22', grad3: '#161b22',
-      gradAngle: 160,
-      pattern: 'dots', patternOpacity: 10,
-      waveEnabled: false, waveStyle: 'single', waveColor: '#58a6ff', wavePos: 'bottom',
-      borderEnabled: true, borderColor: '#30363d',
-      radius: 16,
-    },
-    thumb: { bg: ['#0d1117', '#161b22'], accent: '#58a6ff', textColor: '#e6edf3' },
-  },
-  {
-    id: 'retro',
-    name: 'Retro Pixel Arcade',
-    state: {
-      title: 'INSERT COIN',
-      subtitle: 'Press START to continue the adventure',
-      eyebrow: '🕹️ PLAYER ONE READY',
-      eyebrowShow: true,
-      font: 'retro', titleSize: 40, subtitleSize: 14,
-      letterSpacing: 3, align: 'center',
-      titleColor: '#ffd700', subtitleColor: '#ff6b35',
-      textAnim: 'neonpulse',
-      fillMode: 'solid',
-      solidColor: '#1a0a2e',
-      pattern: 'stripes', patternOpacity: 12,
-      waveEnabled: false, waveStyle: 'single', waveColor: '#ffd700', wavePos: 'bottom',
-      borderEnabled: true, borderColor: '#ffd700',
-      radius: 0,
-    },
-    thumb: { bg: ['#1a0a2e', '#1a0a2e'], accent: '#ffd700', textColor: '#ff6b35' },
-  },
-  {
-    id: 'sunset',
-    name: 'Sunset Glassmorphism',
-    state: {
-      title: 'Dream in Code',
-      subtitle: 'Where creativity meets craftsmanship',
-      eyebrow: '🌅 Portfolio 2025',
-      eyebrowShow: true,
-      font: 'geometric', titleSize: 46, subtitleSize: 17,
-      letterSpacing: -0.5, align: 'center',
-      titleColor: '#fff', subtitleColor: 'rgba(255,255,255,0.75)',
-      textAnim: 'shimmer',
-      fillMode: 'linear',
-      grad1: '#ff6b6b', grad2: '#ffa37c', grad3: '#764ba2',
-      gradAngle: 135,
-      pattern: 'bokeh', patternOpacity: 25,
-      waveEnabled: true, waveStyle: 'double', waveColor: 'rgba(255,255,255,0.15)', wavePos: 'bottom',
-      borderEnabled: false, borderColor: 'rgba(255,255,255,0.3)',
-      radius: 24,
-    },
-    thumb: { bg: ['#ff6b6b', '#764ba2'], accent: '#ffa37c', textColor: '#fff' },
-  },
-  {
-    id: 'matrix',
-    name: 'Matrix Hacker Wave',
-    state: {
-      title: 'Wake up, Neo.',
-      subtitle: 'The Matrix has you — but your code doesn\'t',
-      eyebrow: '🟩 root@localhost:~#',
-      eyebrowShow: true,
-      font: 'mono', titleSize: 38, subtitleSize: 14,
-      letterSpacing: 1, align: 'center',
-      titleColor: '#39d353', subtitleColor: '#26a641',
-      textAnim: 'typewriter',
-      fillMode: 'linear',
-      grad1: '#020c03', grad2: '#0a1a0b', grad3: '#0d1b0e',
-      gradAngle: 180,
-      pattern: 'circuit', patternOpacity: 18,
-      waveEnabled: true, waveStyle: 'double', waveColor: '#39d353', wavePos: 'bottom',
-      borderEnabled: true, borderColor: '#39d353',
-      radius: 6,
-    },
-    thumb: { bg: ['#020c03', '#0d1b0e'], accent: '#39d353', textColor: '#39d353' },
-  },
-  {
-    id: 'light',
-    name: 'Clean Light Mode',
-    state: {
-      title: 'Your Name Here',
-      subtitle: 'Software engineer · Building things worth using',
-      eyebrow: '📍 Available for work',
-      eyebrowShow: true,
-      font: 'geometric', titleSize: 44, subtitleSize: 17,
-      letterSpacing: -0.5, align: 'center',
-      titleColor: '#1a1a2e', subtitleColor: '#57606a',
-      textAnim: 'fadeup',
-      fillMode: 'linear',
-      grad1: '#f8fafc', grad2: '#eef2ff', grad3: '#f0f9ff',
-      gradAngle: 150,
-      pattern: 'dots', patternOpacity: 20,
-      waveEnabled: true, waveStyle: 'single', waveColor: '#6366f1', wavePos: 'bottom',
-      borderEnabled: true, borderColor: '#d0d7de',
-      radius: 12,
-    },
-    thumb: { bg: ['#f8fafc', '#eef2ff'], accent: '#6366f1', textColor: '#1a1a2e' },
-  },
+  { id:'cyberpunk', name:'Cyberpunk Terminal', state:{ title:'SYSTEM.INIT()', subtitle:'neon infrastructure // core systems online', eyebrow:'⚡ STATUS: OPERATIONAL', eyebrowShow:true, font:'mono', titleSize:36, subtitleSize:14, letterSpacing:2, align:'left', titleColor:'#00ff9d', subtitleColor:'#39d353', textAnim:'typewriter', fillMode:'linear', grad1:'#0a0a0a', grad2:'#0d1117', grad3:'#0f1923', gradAngle:90, pattern:'grid', patternOpacity:15, waveEnabled:true, waveStyle:'single', waveColor:'#00ff9d', wavePos:'bottom', borderEnabled:true, borderColor:'#00ff9d', radius:4 }, thumb:{bg:['#0a0a0a','#0d1117'],accent:'#00ff9d',textColor:'#39d353'} },
+  { id:'minimalist', name:'Minimalist Open-Source', state:{ title:'Open Source Project', subtitle:'Clean code, clear purpose.', eyebrow:'MIT Licensed', eyebrowShow:true, font:'geometric', titleSize:44, subtitleSize:17, letterSpacing:-0.5, align:'center', titleColor:'#e6edf3', subtitleColor:'#8b949e', textAnim:'fadeup', fillMode:'linear', grad1:'#0d1117', grad2:'#161b22', grad3:'#161b22', gradAngle:160, pattern:'dots', patternOpacity:10, waveEnabled:false, waveStyle:'single', waveColor:'#58a6ff', wavePos:'bottom', borderEnabled:true, borderColor:'#30363d', radius:16 }, thumb:{bg:['#0d1117','#161b22'],accent:'#58a6ff',textColor:'#e6edf3'} },
+  { id:'retro', name:'Retro Pixel Arcade', state:{ title:'INSERT COIN', subtitle:"Press START to continue the adventure", eyebrow:'🕹️ PLAYER ONE READY', eyebrowShow:true, font:'retro', titleSize:40, subtitleSize:14, letterSpacing:3, align:'center', titleColor:'#ffd700', subtitleColor:'#ff6b35', textAnim:'neonpulse', fillMode:'solid', solidColor:'#1a0a2e', pattern:'stripes', patternOpacity:12, waveEnabled:false, waveStyle:'single', waveColor:'#ffd700', wavePos:'bottom', borderEnabled:true, borderColor:'#ffd700', radius:0 }, thumb:{bg:['#1a0a2e','#1a0a2e'],accent:'#ffd700',textColor:'#ff6b35'} },
+  { id:'sunset', name:'Sunset Glassmorphism', state:{ title:'Dream in Code', subtitle:'Where creativity meets craftsmanship', eyebrow:'🌅 Portfolio 2025', eyebrowShow:true, font:'geometric', titleSize:46, subtitleSize:17, letterSpacing:-0.5, align:'center', titleColor:'#fff', subtitleColor:'rgba(255,255,255,0.75)', textAnim:'shimmer', fillMode:'linear', grad1:'#ff6b6b', grad2:'#ffa37c', grad3:'#764ba2', gradAngle:135, pattern:'bokeh', patternOpacity:25, waveEnabled:true, waveStyle:'double', waveColor:'rgba(255,255,255,0.15)', wavePos:'bottom', borderEnabled:false, borderColor:'rgba(255,255,255,0.3)', radius:24 }, thumb:{bg:['#ff6b6b','#764ba2'],accent:'#ffa37c',textColor:'#fff'} },
+  { id:'matrix', name:'Matrix Hacker Wave', state:{ title:'Wake up, Neo.', subtitle:"The Matrix has you — but your code doesn't", eyebrow:'🟩 root@localhost:~#', eyebrowShow:true, font:'mono', titleSize:38, subtitleSize:14, letterSpacing:1, align:'center', titleColor:'#39d353', subtitleColor:'#26a641', textAnim:'typewriter', fillMode:'linear', grad1:'#020c03', grad2:'#0a1a0b', grad3:'#0d1b0e', gradAngle:180, pattern:'circuit', patternOpacity:18, waveEnabled:true, waveStyle:'double', waveColor:'#39d353', wavePos:'bottom', borderEnabled:true, borderColor:'#39d353', radius:6 }, thumb:{bg:['#020c03','#0d1b0e'],accent:'#39d353',textColor:'#39d353'} },
+  { id:'light', name:'Clean Light Mode', state:{ title:'Your Name Here', subtitle:'Software engineer · Building things worth using', eyebrow:'📍 Available for work', eyebrowShow:true, font:'geometric', titleSize:44, subtitleSize:17, letterSpacing:-0.5, align:'center', titleColor:'#1a1a2e', subtitleColor:'#57606a', textAnim:'fadeup', fillMode:'linear', grad1:'#f8fafc', grad2:'#eef2ff', grad3:'#f0f9ff', gradAngle:150, pattern:'dots', patternOpacity:20, waveEnabled:true, waveStyle:'single', waveColor:'#6366f1', wavePos:'bottom', borderEnabled:true, borderColor:'#d0d7de', radius:12 }, thumb:{bg:['#f8fafc','#eef2ff'],accent:'#6366f1',textColor:'#1a1a2e'} },
 ];
-
-/* ══════════════════════════════════════════
-   BADGE LIBRARY
-══════════════════════════════════════════ */
 
 const BADGE_LIBRARY = [
-  { label: 'JavaScript', color: '#f7df1e', bg: '#f7df1e22', textColor: '#f7df1e' },
-  { label: 'TypeScript', color: '#3178c6', bg: '#3178c622', textColor: '#3178c6' },
-  { label: 'Python',     color: '#3776ab', bg: '#3776ab22', textColor: '#3776ab' },
-  { label: 'Rust',       color: '#ce422b', bg: '#ce422b22', textColor: '#ce422b' },
-  { label: 'Go',         color: '#00aed8', bg: '#00aed822', textColor: '#00aed8' },
-  { label: 'C++',        color: '#00599c', bg: '#00599c22', textColor: '#5b9bd5' },
-  { label: 'C#',         color: '#239120', bg: '#23912022', textColor: '#57c557' },
-  { label: 'Java',       color: '#ed8b00', bg: '#ed8b0022', textColor: '#ed8b00' },
-  { label: 'PHP',        color: '#777bb4', bg: '#777bb422', textColor: '#9797d1' },
-  { label: 'Ruby',       color: '#cc342d', bg: '#cc342d22', textColor: '#e06f6a' },
-  { label: 'Swift',      color: '#f05138', bg: '#f0513822', textColor: '#f05138' },
-  { label: 'Kotlin',     color: '#7f52ff', bg: '#7f52ff22', textColor: '#a97aff' },
-  { label: 'React',      color: '#61dafb', bg: '#61dafb22', textColor: '#61dafb' },
-  { label: 'Next.js',    color: '#fff',    bg: '#ffffff15', textColor: '#e6edf3' },
-  { label: 'Vue',        color: '#42b883', bg: '#42b88322', textColor: '#42b883' },
-  { label: 'Svelte',     color: '#ff3e00', bg: '#ff3e0022', textColor: '#ff7657' },
-  { label: 'Angular',    color: '#dd1b16', bg: '#dd1b1622', textColor: '#f26764' },
-  { label: 'Node.js',    color: '#339933', bg: '#33993322', textColor: '#57c957' },
-  { label: 'Deno',       color: '#fff',    bg: '#ffffff15', textColor: '#e6edf3' },
-  { label: 'Bun',        color: '#fbf0df', bg: '#fbf0df22', textColor: '#fbf0df' },
-  { label: 'Docker',     color: '#2496ed', bg: '#2496ed22', textColor: '#5cb8f1' },
-  { label: 'Kubernetes', color: '#326ce5', bg: '#326ce522', textColor: '#7a9ff7' },
-  { label: 'AWS',        color: '#ff9900', bg: '#ff990022', textColor: '#ff9900' },
-  { label: 'GCP',        color: '#4285f4', bg: '#4285f422', textColor: '#74a9f8' },
-  { label: 'Azure',      color: '#0089d6', bg: '#0089d622', textColor: '#40adee' },
-  { label: 'PostgreSQL', color: '#336791', bg: '#33679122', textColor: '#6499c0' },
-  { label: 'MongoDB',    color: '#47a248', bg: '#47a24822', textColor: '#6bbe71' },
-  { label: 'Redis',      color: '#dc382d', bg: '#dc382d22', textColor: '#e96d64' },
-  { label: 'GraphQL',    color: '#e10098', bg: '#e1009822', textColor: '#f050bd' },
-  { label: 'Tailwind',   color: '#06b6d4', bg: '#06b6d422', textColor: '#38d9f5' },
-  { label: 'Git',        color: '#f05032', bg: '#f0503222', textColor: '#f47c5a' },
-  { label: 'Linux',      color: '#fcc624', bg: '#fcc62422', textColor: '#fcc624' },
-  { label: 'Unity',      color: '#fff',    bg: '#ffffff15', textColor: '#e6edf3' },
-  { label: 'Unreal',     color: '#313131', bg: '#31313122', textColor: '#a0a0a0' },
-  { label: 'Blender',    color: '#e87d0d', bg: '#e87d0d22', textColor: '#e87d0d' },
+  {label:'JavaScript',color:'#f7df1e',bg:'#f7df1e22',textColor:'#f7df1e'},
+  {label:'TypeScript',color:'#3178c6',bg:'#3178c622',textColor:'#3178c6'},
+  {label:'Python',    color:'#3776ab',bg:'#3776ab22',textColor:'#3776ab'},
+  {label:'Rust',      color:'#ce422b',bg:'#ce422b22',textColor:'#ce422b'},
+  {label:'Go',        color:'#00aed8',bg:'#00aed822',textColor:'#00aed8'},
+  {label:'C++',       color:'#00599c',bg:'#00599c22',textColor:'#5b9bd5'},
+  {label:'C#',        color:'#239120',bg:'#23912022',textColor:'#57c557'},
+  {label:'Java',      color:'#ed8b00',bg:'#ed8b0022',textColor:'#ed8b00'},
+  {label:'PHP',       color:'#777bb4',bg:'#777bb422',textColor:'#9797d1'},
+  {label:'Ruby',      color:'#cc342d',bg:'#cc342d22',textColor:'#e06f6a'},
+  {label:'Swift',     color:'#f05138',bg:'#f0513822',textColor:'#f05138'},
+  {label:'Kotlin',    color:'#7f52ff',bg:'#7f52ff22',textColor:'#a97aff'},
+  {label:'React',     color:'#61dafb',bg:'#61dafb22',textColor:'#61dafb'},
+  {label:'Next.js',   color:'#fff',   bg:'#ffffff15',textColor:'#e6edf3'},
+  {label:'Vue',       color:'#42b883',bg:'#42b88322',textColor:'#42b883'},
+  {label:'Svelte',    color:'#ff3e00',bg:'#ff3e0022',textColor:'#ff7657'},
+  {label:'Angular',   color:'#dd1b16',bg:'#dd1b1622',textColor:'#f26764'},
+  {label:'Node.js',   color:'#339933',bg:'#33993322',textColor:'#57c957'},
+  {label:'Deno',      color:'#fff',   bg:'#ffffff15',textColor:'#e6edf3'},
+  {label:'Bun',       color:'#fbf0df',bg:'#fbf0df22',textColor:'#fbf0df'},
+  {label:'Docker',    color:'#2496ed',bg:'#2496ed22',textColor:'#5cb8f1'},
+  {label:'Kubernetes',color:'#326ce5',bg:'#326ce522',textColor:'#7a9ff7'},
+  {label:'AWS',       color:'#ff9900',bg:'#ff990022',textColor:'#ff9900'},
+  {label:'GCP',       color:'#4285f4',bg:'#4285f422',textColor:'#74a9f8'},
+  {label:'Azure',     color:'#0089d6',bg:'#0089d622',textColor:'#40adee'},
+  {label:'PostgreSQL',color:'#336791',bg:'#33679122',textColor:'#6499c0'},
+  {label:'MongoDB',   color:'#47a248',bg:'#47a24822',textColor:'#6bbe71'},
+  {label:'Redis',     color:'#dc382d',bg:'#dc382d22',textColor:'#e96d64'},
+  {label:'GraphQL',   color:'#e10098',bg:'#e1009822',textColor:'#f050bd'},
+  {label:'Tailwind',  color:'#06b6d4',bg:'#06b6d422',textColor:'#38d9f5'},
+  {label:'Git',       color:'#f05032',bg:'#f0503222',textColor:'#f47c5a'},
+  {label:'Linux',     color:'#fcc624',bg:'#fcc62422',textColor:'#fcc624'},
+  {label:'Unity',     color:'#fff',   bg:'#ffffff15',textColor:'#e6edf3'},
+  {label:'Unreal',    color:'#313131',bg:'#31313122',textColor:'#a0a0a0'},
+  {label:'Blender',   color:'#e87d0d',bg:'#e87d0d22',textColor:'#e87d0d'},
 ];
-
-/* ══════════════════════════════════════════
-   FONT DEFINITIONS
-══════════════════════════════════════════ */
 
 const FONT_STACKS = {
   system:    '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
@@ -1494,838 +1022,775 @@ const FONT_STACKS = {
 };
 
 /* ══════════════════════════════════════════
-   SVG BUILDER
+   SVG BUILDER (unchanged from v1)
 ══════════════════════════════════════════ */
-
-/** Escape special XML characters in user text */
 function escXml(str) {
   if (!str) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
 }
 
-/** Build gradient SVG defs */
 function buildGradientDef(s) {
-  if (s.fillMode === 'solid') {
-    return `<rect width="${s.width}" height="${s.height}" fill="${s.solidColor}"/>`;
-  }
-
-  const angle = s.gradAngle || 135;
-  const rad = angle * Math.PI / 180;
-  const x1p = Math.round((0.5 - 0.5 * Math.cos(rad)) * 1000) / 10;
-  const y1p = Math.round((0.5 - 0.5 * Math.sin(rad)) * 1000) / 10;
-  const x2p = Math.round((0.5 + 0.5 * Math.cos(rad)) * 1000) / 10;
-  const y2p = Math.round((0.5 + 0.5 * Math.sin(rad)) * 1000) / 10;
-
-  if (s.fillMode === 'animated') {
-    return `
-<defs>
-  <linearGradient id="bg-grad" x1="${x1p}%" y1="${y1p}%" x2="${x2p}%" y2="${y2p}%" gradientUnits="userSpaceOnUse">
-    <stop offset="0%"   stop-color="${s.grad1}"><animate attributeName="stop-color" values="${s.grad1};${s.grad3};${s.grad2};${s.grad1}" dur="8s" repeatCount="indefinite"/></stop>
-    <stop offset="50%"  stop-color="${s.grad2}"><animate attributeName="stop-color" values="${s.grad2};${s.grad1};${s.grad3};${s.grad2}" dur="8s" repeatCount="indefinite"/></stop>
-    <stop offset="100%" stop-color="${s.grad3}"><animate attributeName="stop-color" values="${s.grad3};${s.grad2};${s.grad1};${s.grad3}" dur="8s" repeatCount="indefinite"/></stop>
-  </linearGradient>
-</defs>
-<rect width="${s.width}" height="${s.height}" fill="url(#bg-grad)"/>`;
-  }
-
-  if (s.fillMode === 'radial') {
-    return `
-<defs>
-  <radialGradient id="bg-grad" cx="50%" cy="50%" r="70%">
-    <stop offset="0%"   stop-color="${s.grad1}"/>
-    <stop offset="50%"  stop-color="${s.grad2}"/>
-    <stop offset="100%" stop-color="${s.grad3}"/>
-  </radialGradient>
-</defs>
-<rect width="${s.width}" height="${s.height}" fill="url(#bg-grad)"/>`;
-  }
-
-  // linear
-  return `
-<defs>
-  <linearGradient id="bg-grad" x1="${x1p}%" y1="${y1p}%" x2="${x2p}%" y2="${y2p}%" gradientUnits="userSpaceOnUse">
-    <stop offset="0%"   stop-color="${s.grad1}"/>
-    <stop offset="50%"  stop-color="${s.grad2}"/>
-    <stop offset="100%" stop-color="${s.grad3}"/>
-  </linearGradient>
-</defs>
-<rect width="${s.width}" height="${s.height}" fill="url(#bg-grad)"/>`;
+  if (s.fillMode === 'solid') return `<rect width="${s.width}" height="${s.height}" fill="${s.solidColor}"/>`;
+  const angle = s.gradAngle || 135, rad = angle * Math.PI / 180;
+  const x1p = Math.round((0.5 - 0.5*Math.cos(rad))*1000)/10, y1p = Math.round((0.5 - 0.5*Math.sin(rad))*1000)/10;
+  const x2p = Math.round((0.5 + 0.5*Math.cos(rad))*1000)/10, y2p = Math.round((0.5 + 0.5*Math.sin(rad))*1000)/10;
+  if (s.fillMode === 'animated') return `<defs><linearGradient id="bg-grad" x1="${x1p}%" y1="${y1p}%" x2="${x2p}%" y2="${y2p}%" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="${s.grad1}"><animate attributeName="stop-color" values="${s.grad1};${s.grad3};${s.grad2};${s.grad1}" dur="8s" repeatCount="indefinite"/></stop><stop offset="50%" stop-color="${s.grad2}"><animate attributeName="stop-color" values="${s.grad2};${s.grad1};${s.grad3};${s.grad2}" dur="8s" repeatCount="indefinite"/></stop><stop offset="100%" stop-color="${s.grad3}"><animate attributeName="stop-color" values="${s.grad3};${s.grad2};${s.grad1};${s.grad3}" dur="8s" repeatCount="indefinite"/></stop></linearGradient></defs><rect width="${s.width}" height="${s.height}" fill="url(#bg-grad)"/>`;
+  if (s.fillMode === 'radial') return `<defs><radialGradient id="bg-grad" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="${s.grad1}"/><stop offset="50%" stop-color="${s.grad2}"/><stop offset="100%" stop-color="${s.grad3}"/></radialGradient></defs><rect width="${s.width}" height="${s.height}" fill="url(#bg-grad)"/>`;
+  return `<defs><linearGradient id="bg-grad" x1="${x1p}%" y1="${y1p}%" x2="${x2p}%" y2="${y2p}%" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="${s.grad1}"/><stop offset="50%" stop-color="${s.grad2}"/><stop offset="100%" stop-color="${s.grad3}"/></linearGradient></defs><rect width="${s.width}" height="${s.height}" fill="url(#bg-grad)"/>`;
 }
 
-/** Build pattern overlay SVG */
 function buildPattern(s) {
   if (s.pattern === 'none') return '';
-  const opacity = (s.patternOpacity || 20) / 100;
-
-  const patterns = {
-    dots: `
-<defs>
-  <pattern id="pat" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-    <circle cx="10" cy="10" r="1.5" fill="rgba(255,255,255,${opacity})"/>
-  </pattern>
-</defs>
-<rect width="${s.width}" height="${s.height}" fill="url(#pat)"/>`,
-
-    grid: `
-<defs>
-  <pattern id="pat" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-    <path d="M40 0L0 0 0 40" fill="none" stroke="rgba(255,255,255,${opacity})" stroke-width="0.5"/>
-  </pattern>
-</defs>
-<rect width="${s.width}" height="${s.height}" fill="url(#pat)"/>`,
-
-    stripes: `
-<defs>
-  <pattern id="pat" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-    <line x1="0" y1="0" x2="0" y2="20" stroke="rgba(255,255,255,${opacity})" stroke-width="4"/>
-  </pattern>
-</defs>
-<rect width="${s.width}" height="${s.height}" fill="url(#pat)"/>`,
-
-    circuit: buildCircuitPattern(s, opacity),
-
-    bokeh: buildBokehPattern(s, opacity),
-  };
-
-  return patterns[s.pattern] || '';
-}
-
-function buildCircuitPattern(s, opacity) {
-  const nodes = [];
-  const W = s.width, H = s.height;
-  for (let i = 0; i < 12; i++) {
-    const x = 30 + (i % 4) * (W / 4) + (Math.sin(i * 1.3) * 40);
-    const y = 20 + Math.floor(i / 4) * (H / 3) + (Math.cos(i * 0.9) * 20);
-    nodes.push({ x: Math.round(x), y: Math.round(y) });
+  const op = (s.patternOpacity||20)/100;
+  if (s.pattern==='dots')    return `<defs><pattern id="pat" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.5" fill="rgba(255,255,255,${op})"/></pattern></defs><rect width="${s.width}" height="${s.height}" fill="url(#pat)"/>`;
+  if (s.pattern==='grid')    return `<defs><pattern id="pat" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0L0 0 0 40" fill="none" stroke="rgba(255,255,255,${op})" stroke-width="0.5"/></pattern></defs><rect width="${s.width}" height="${s.height}" fill="url(#pat)"/>`;
+  if (s.pattern==='stripes') return `<defs><pattern id="pat" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="20" stroke="rgba(255,255,255,${op})" stroke-width="4"/></pattern></defs><rect width="${s.width}" height="${s.height}" fill="url(#pat)"/>`;
+  if (s.pattern==='circuit') {
+    const W=s.width,H=s.height; let lines='';
+    const nodes=[];
+    for(let i=0;i<12;i++) nodes.push({x:Math.round(30+(i%4)*(W/4)+(Math.sin(i*1.3)*40)),y:Math.round(20+Math.floor(i/4)*(H/3)+(Math.cos(i*0.9)*20))});
+    for(let i=0;i<nodes.length-1;i++){const a=nodes[i],b=nodes[i+1];lines+=i%3===0?`<path d="M${a.x},${a.y} L${a.x},${b.y} L${b.x},${b.y}" fill="none" stroke="rgba(255,255,255,${op})" stroke-width="0.8"/>`:`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="rgba(255,255,255,${op})" stroke-width="0.8"/>`;lines+=`<circle cx="${a.x}" cy="${a.y}" r="2" fill="rgba(255,255,255,${op*2})"/>`;}
+    return lines;
   }
-
-  let lines = '';
-  for (let i = 0; i < nodes.length - 1; i++) {
-    const a = nodes[i], b = nodes[i + 1];
-    if (i % 3 === 0) {
-      lines += `<path d="M${a.x},${a.y} L${a.x},${b.y} L${b.x},${b.y}" fill="none" stroke="rgba(255,255,255,${opacity})" stroke-width="0.8"/>`;
-    } else {
-      lines += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="rgba(255,255,255,${opacity})" stroke-width="0.8"/>`;
-    }
-    lines += `<circle cx="${a.x}" cy="${a.y}" r="2" fill="rgba(255,255,255,${opacity * 2})"/>`;
+  if (s.pattern==='bokeh') {
+    const W=s.width,H=s.height,seeds=[.1,.3,.5,.7,.9,.2,.6,.4,.8,.15,.65,.35,.85,.55];
+    return Array.from({length:10},(_,i)=>({cx:Math.round(seeds[i]*W),cy:Math.round((seeds[i+1]||seeds[i])*H),r:15+Math.round(seeds[i]*60),dur:4+(i%4)})).map((c,i)=>`<circle cx="${c.cx}" cy="${c.cy}" r="${c.r}" fill="none" stroke="rgba(255,255,255,${op*0.8})" stroke-width="1"><animate attributeName="r" values="${c.r};${c.r+10};${c.r}" dur="${c.dur}s" repeatCount="indefinite" begin="${i*0.4}s"/><animate attributeName="opacity" values="1;0.4;1" dur="${c.dur}s" repeatCount="indefinite" begin="${i*0.4}s"/></circle>`).join('');
   }
-  return lines;
-}
-
-function buildBokehPattern(s, opacity) {
-  const circles = [];
-  const W = s.width, H = s.height;
-  const seeds = [.1,.3,.5,.7,.9,.2,.6,.4,.8,.15,.65,.35,.85,.55];
-  for (let i = 0; i < 10; i++) {
-    circles.push({
-      cx: Math.round(seeds[i] * W),
-      cy: Math.round(seeds[i + 1] * H || seeds[i] * H),
-      r: 15 + Math.round(seeds[i] * 60),
-      dur: 4 + (i % 4),
-    });
-  }
-  return circles.map((c, i) => `
-<circle cx="${c.cx}" cy="${c.cy}" r="${c.r}" fill="none" stroke="rgba(255,255,255,${opacity * 0.8})" stroke-width="1">
-  <animate attributeName="r" values="${c.r};${c.r + 10};${c.r}" dur="${c.dur}s" repeatCount="indefinite" begin="${i * 0.4}s"/>
-  <animate attributeName="opacity" values="1;0.4;1" dur="${c.dur}s" repeatCount="indefinite" begin="${i * 0.4}s"/>
-</circle>`).join('');
-}
-
-/** Build animated wave paths */
-function buildWave(s) {
-  if (!s.waveEnabled) return '';
-
-  const W = s.width, H = s.height;
-  const waveH = Math.round(H * 0.3);
-  const waveY = s.wavePos === 'top' ? waveH : H - waveH;
-  const waveColor = s.waveColor || '#58a6ff';
-
-  // Control points for wave shape
-  const cp1x = Math.round(W * 0.25), cp2x = Math.round(W * 0.75);
-
-  if (s.wavePos === 'bottom') {
-    const wave1 = `M0,${H - Math.round(waveH * 0.6)} C${cp1x},${H - waveH} ${cp2x},${H} ${W},${H - Math.round(waveH * 0.3)} L${W},${H} L0,${H} Z`;
-    const wave1alt = `M0,${H - Math.round(waveH * 0.5)} C${cp1x},${H} ${cp2x},${H - Math.round(waveH * 0.9)} ${W},${H - Math.round(waveH * 0.4)} L${W},${H} L0,${H} Z`;
-
-    if (s.waveStyle === 'double') {
-      const wave2 = `M0,${H - Math.round(waveH * 0.4)} C${cp1x},${H - Math.round(waveH * 1.1)} ${cp2x},${H - Math.round(waveH * 0.1)} ${W},${H - Math.round(waveH * 0.5)} L${W},${H} L0,${H} Z`;
-      const wave2alt = `M0,${H - Math.round(waveH * 0.5)} C${cp1x},${H - Math.round(waveH * 0.1)} ${cp2x},${H - Math.round(waveH * 1.0)} ${W},${H - Math.round(waveH * 0.3)} L${W},${H} L0,${H} Z`;
-      return `
-<path fill="${waveColor}" opacity="0.15">
-  <animate attributeName="d" dur="6s" repeatCount="indefinite" values="${wave1};${wave1alt};${wave1}"/>
-</path>
-<path fill="${waveColor}" opacity="0.25">
-  <animate attributeName="d" dur="4s" repeatCount="indefinite" values="${wave2};${wave2alt};${wave2}"/>
-</path>`;
-    }
-
-    return `
-<path fill="${waveColor}" opacity="0.25">
-  <animate attributeName="d" dur="5s" repeatCount="indefinite" values="${wave1};${wave1alt};${wave1}"/>
-</path>`;
-  } else {
-    // top wave
-    const wave1 = `M0,${Math.round(waveH * 0.6)} C${cp1x},0 ${cp2x},${waveH} ${W},${Math.round(waveH * 0.3)} L${W},0 L0,0 Z`;
-    const wave1alt = `M0,${Math.round(waveH * 0.4)} C${cp1x},${waveH} ${cp2x},0 ${W},${Math.round(waveH * 0.5)} L${W},0 L0,0 Z`;
-    return `
-<path fill="${waveColor}" opacity="0.25">
-  <animate attributeName="d" dur="5s" repeatCount="indefinite" values="${wave1};${wave1alt};${wave1}"/>
-</path>`;
-  }
-}
-
-/** Build text animation keyframes */
-function buildTextAnimCSS(s, titleId, subtitleId) {
-  const anim = s.textAnim;
-  if (anim === 'none') return '';
-
-  if (anim === 'fadeup') {
-    return `
-@keyframes fadeup-title { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
-@keyframes fadeup-sub   { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
-#${titleId}   { animation: fadeup-title .8s .1s cubic-bezier(.2,0,.2,1) both; }
-#${subtitleId} { animation: fadeup-sub  .8s .3s cubic-bezier(.2,0,.2,1) both; }`;
-  }
-
-  if (anim === 'neonpulse') {
-    const col = s.titleColor;
-    return `
-@keyframes neonpulse { 0%,100%{opacity:1;filter:drop-shadow(0 0 6px ${col})} 50%{opacity:.7;filter:drop-shadow(0 0 18px ${col}) drop-shadow(0 0 32px ${col})} }
-#${titleId} { animation: neonpulse 2.5s ease-in-out infinite; }`;
-  }
-
-  if (anim === 'shimmer') {
-    return `
-@keyframes shimmer { from{background-position:200% center} to{background-position:-200% center} }
-#${titleId} {
-  fill: url(#shimmer-grad);
-}`;
-  }
-
-  if (anim === 'typewriter') {
-    // We handle typewriter via clipPath animation
-    return `
-@keyframes cursor-blink { 0%,100%{opacity:1} 50%{opacity:0} }
-.cursor-blink { animation: cursor-blink 1s step-end infinite; }`;
-  }
-
   return '';
 }
 
-/** Build shimmer gradient for title text */
-function buildShimmerDef(s) {
-  if (s.textAnim !== 'shimmer') return '';
-  return `
-<defs>
-  <linearGradient id="shimmer-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%"   stop-color="${s.titleColor}"/>
-    <stop offset="40%"  stop-color="#fff"/>
-    <stop offset="60%"  stop-color="${s.titleColor}"/>
-    <stop offset="100%" stop-color="${s.titleColor}">
-      <animateTransform attributeName="gradientTransform" type="translate" from="-2 0" to="2 0" dur="2.5s" repeatCount="indefinite"/>
-    </stop>
-  </linearGradient>
-</defs>`;
+function buildWave(s) {
+  if (!s.waveEnabled) return '';
+  const W=s.width,H=s.height,waveH=Math.round(H*0.3),wc=s.waveColor||'#58a6ff';
+  const cp1x=Math.round(W*0.25),cp2x=Math.round(W*0.75);
+  if (s.wavePos==='bottom') {
+    const w1=`M0,${H-Math.round(waveH*0.6)} C${cp1x},${H-waveH} ${cp2x},${H} ${W},${H-Math.round(waveH*0.3)} L${W},${H} L0,${H} Z`;
+    const w1a=`M0,${H-Math.round(waveH*0.5)} C${cp1x},${H} ${cp2x},${H-Math.round(waveH*0.9)} ${W},${H-Math.round(waveH*0.4)} L${W},${H} L0,${H} Z`;
+    if (s.waveStyle==='double') {
+      const w2=`M0,${H-Math.round(waveH*0.4)} C${cp1x},${H-Math.round(waveH*1.1)} ${cp2x},${H-Math.round(waveH*0.1)} ${W},${H-Math.round(waveH*0.5)} L${W},${H} L0,${H} Z`;
+      const w2a=`M0,${H-Math.round(waveH*0.5)} C${cp1x},${H-Math.round(waveH*0.1)} ${cp2x},${H-Math.round(waveH*1.0)} ${W},${H-Math.round(waveH*0.3)} L${W},${H} L0,${H} Z`;
+      return `<path fill="${wc}" opacity="0.15"><animate attributeName="d" dur="6s" repeatCount="indefinite" values="${w1};${w1a};${w1}"/></path><path fill="${wc}" opacity="0.25"><animate attributeName="d" dur="4s" repeatCount="indefinite" values="${w2};${w2a};${w2}"/></path>`;
+    }
+    return `<path fill="${wc}" opacity="0.25"><animate attributeName="d" dur="5s" repeatCount="indefinite" values="${w1};${w1a};${w1}"/></path>`;
+  } else {
+    const w1=`M0,${Math.round(waveH*0.6)} C${cp1x},0 ${cp2x},${waveH} ${W},${Math.round(waveH*0.3)} L${W},0 L0,0 Z`;
+    const w1a=`M0,${Math.round(waveH*0.4)} C${cp1x},${waveH} ${cp2x},0 ${W},${Math.round(waveH*0.5)} L${W},0 L0,0 Z`;
+    return `<path fill="${wc}" opacity="0.25"><animate attributeName="d" dur="5s" repeatCount="indefinite" values="${w1};${w1a};${w1}"/></path>`;
+  }
 }
 
-/** Build typewriter clip-path animation */
-function buildTypewriterClip(textWidth, x, y, titleId) {
-  return `
-<defs>
-  <clipPath id="tw-clip">
-    <rect x="${x}" y="${y - 60}" width="0" height="80">
-      <animate attributeName="width" from="0" to="${textWidth}" dur="2s" fill="freeze" calcMode="spline" keySplines="0.1 0.1 0.1 1"/>
-    </rect>
-  </clipPath>
-</defs>`;
+function buildTextAnimCSS(s,tId,sId) {
+  const a=s.textAnim;
+  if (a==='fadeup')    return `@keyframes fadeup-title{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@keyframes fadeup-sub{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}#${tId}{animation:fadeup-title .8s .1s cubic-bezier(.2,0,.2,1) both}#${sId}{animation:fadeup-sub .8s .3s cubic-bezier(.2,0,.2,1) both}`;
+  if (a==='neonpulse') return `@keyframes neonpulse{0%,100%{opacity:1;filter:drop-shadow(0 0 6px ${s.titleColor})}50%{opacity:.7;filter:drop-shadow(0 0 18px ${s.titleColor}) drop-shadow(0 0 32px ${s.titleColor})}}#${tId}{animation:neonpulse 2.5s ease-in-out infinite}`;
+  if (a==='shimmer')   return `#${tId}{fill:url(#shimmer-grad)}`;
+  if (a==='typewriter')return `@keyframes cursor-blink{0%,100%{opacity:1}50%{opacity:0}}.cursor-blink{animation:cursor-blink 1s step-end infinite}`;
+  return '';
 }
 
-/** Compute text X position based on alignment */
-function textX(s) {
-  if (s.align === 'left')   return 32;
-  if (s.align === 'right')  return s.width - 32;
-  return Math.round(s.width / 2);
-}
-
-function anchorAttr(s) {
-  if (s.align === 'left')  return 'start';
-  if (s.align === 'right') return 'end';
-  return 'middle';
-}
-
-/** Core SVG string builder */
 function buildSVG(s) {
-  const W = s.width, H = s.height;
-  const titleId   = 'svg-title';
-  const subtitleId = 'svg-subtitle';
-  const fontStack = FONT_STACKS[s.font] || FONT_STACKS.system;
-  const anchor = anchorAttr(s);
-  const tX = textX(s);
-
-  // Compute vertical layout
-  const hasEyebrow = s.eyebrowShow && s.eyebrow;
-  const eyebrowH = hasEyebrow ? 26 : 0;
-  const totalTextH = eyebrowH + (s.titleSize * 1.2) + 8 + (s.subtitleSize * 1.4);
-  let baseY = Math.round((H - totalTextH) / 2) + eyebrowH;
-
-  const eyebrowY  = baseY - eyebrowH;
-  const titleY    = baseY + Math.round(s.titleSize * 0.85);
-  const subtitleY = titleY + 10 + Math.round(s.subtitleSize * 1.4);
-
-  // Build text animation style + extras
-  const textAnimCSS = buildTextAnimCSS(s, titleId, subtitleId);
-  const shimmerDef  = buildShimmerDef(s);
-
-  // Typewriter extras
-  let twClipDef = '';
-  let titleClipAttr = '';
-  let cursorEl = '';
-  if (s.textAnim === 'typewriter') {
-    const approxTitleW = Math.round(s.title.length * s.titleSize * 0.55);
-    twClipDef = buildTypewriterClip(approxTitleW, s.align === 'center' ? tX - approxTitleW / 2 : tX, titleY, titleId);
-    titleClipAttr = 'clip-path="url(#tw-clip)"';
-    cursorEl = `<text x="${tX}" y="${titleY}" font-family="${fontStack}" font-size="${s.titleSize}" fill="${s.titleColor}" text-anchor="${anchor}" font-weight="bold" class="cursor-blink">|</text>`;
+  const W=s.width,H=s.height,tId='svg-title',sId='svg-subtitle';
+  const fontStack=FONT_STACKS[s.font]||FONT_STACKS.system;
+  const anchor=s.align==='left'?'start':s.align==='right'?'end':'middle';
+  const tX=s.align==='left'?32:s.align==='right'?W-32:Math.round(W/2);
+  const hasEyebrow=s.eyebrowShow&&s.eyebrow;
+  const eyebrowH=hasEyebrow?26:0;
+  const totalTextH=eyebrowH+(s.titleSize*1.2)+8+(s.subtitleSize*1.4);
+  const baseY=Math.round((H-totalTextH)/2)+eyebrowH;
+  const eyebrowY=baseY-eyebrowH;
+  const titleY=baseY+Math.round(s.titleSize*0.85);
+  const subtitleY=titleY+10+Math.round(s.subtitleSize*1.4);
+  const textAnimCSS=buildTextAnimCSS(s,tId,sId);
+  const shimmerDef=s.textAnim==='shimmer'?`<defs><linearGradient id="shimmer-grad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="${s.titleColor}"/><stop offset="40%" stop-color="#fff"/><stop offset="60%" stop-color="${s.titleColor}"/><stop offset="100%" stop-color="${s.titleColor}"><animateTransform attributeName="gradientTransform" type="translate" from="-2 0" to="2 0" dur="2.5s" repeatCount="indefinite"/></stop></linearGradient></defs>`:'';
+  let twClipDef='',titleClipAttr='',cursorEl='';
+  if (s.textAnim==='typewriter') {
+    const approxW=Math.round(s.title.length*s.titleSize*0.55);
+    const clipX=s.align==='center'?tX-approxW/2:tX;
+    twClipDef=`<defs><clipPath id="tw-clip"><rect x="${clipX}" y="${titleY-60}" width="0" height="80"><animate attributeName="width" from="0" to="${approxW}" dur="2s" fill="freeze" calcMode="spline" keySplines="0.1 0.1 0.1 1"/></rect></clipPath></defs>`;
+    titleClipAttr='clip-path="url(#tw-clip)"';
+    cursorEl=`<text x="${tX}" y="${titleY}" font-family="${fontStack}" font-size="${s.titleSize}" fill="${s.titleColor}" text-anchor="${anchor}" font-weight="bold" class="cursor-blink">|</text>`;
   }
-
-  // Eyebrow pill
-  let eyebrowSVG = '';
+  let eyebrowSVG='';
   if (hasEyebrow) {
-    const pillW = Math.min(Math.round(s.eyebrow.length * 7.2 + 32), W - 64);
-    const pillX = s.align === 'center' ? Math.round(tX - pillW / 2) :
-                  s.align === 'right'  ? tX - pillW : tX;
-    eyebrowSVG = `
-<rect x="${pillX}" y="${eyebrowY - 16}" width="${pillW}" height="20" rx="10"
-  fill="rgba(88,166,255,0.15)" stroke="rgba(88,166,255,0.4)" stroke-width="1"/>
-<text x="${pillX + Math.round(pillW / 2)}" y="${eyebrowY - 2}"
-  font-family="${fontStack}" font-size="10" fill="#79b8ff"
-  text-anchor="middle" font-weight="600">${escXml(s.eyebrow)}</text>`;
+    const pW=Math.min(Math.round(s.eyebrow.length*7.2+32),W-64);
+    const pX=s.align==='center'?Math.round(tX-pW/2):s.align==='right'?tX-pW:tX;
+    eyebrowSVG=`<rect x="${pX}" y="${eyebrowY-16}" width="${pW}" height="20" rx="10" fill="rgba(88,166,255,0.15)" stroke="rgba(88,166,255,0.4)" stroke-width="1"/><text x="${pX+Math.round(pW/2)}" y="${eyebrowY-2}" font-family="${fontStack}" font-size="10" fill="#79b8ff" text-anchor="middle" font-weight="600">${escXml(s.eyebrow)}</text>`;
   }
-
-  // Build title fill attr
-  const titleFill = s.textAnim === 'shimmer' ? 'fill="url(#shimmer-grad)"' : `fill="${s.titleColor}"`;
-
-  // Letter spacing attr
-  const lsAttr = s.letterSpacing !== 0 ? `letter-spacing="${s.letterSpacing}"` : '';
-
-  // Border
-  const borderAttr = s.borderEnabled
-    ? `stroke="${s.borderColor}" stroke-width="1"`
-    : '';
-
-  const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img">
-<defs>
-  <clipPath id="banner-clip">
-    <rect width="${W}" height="${H}" rx="${s.radius}"/>
-  </clipPath>
-  <style>
-    * { box-sizing: border-box; }
-    ${textAnimCSS}
-  </style>
-</defs>
-
-<!-- Background layer -->
-<g clip-path="url(#banner-clip)">
-  ${buildGradientDef(s)}
-  ${buildPattern(s)}
-  ${shimmerDef}
-  ${twClipDef}
-  ${buildWave(s)}
-
-  <!-- Eyebrow pill -->
-  ${eyebrowSVG}
-
-  <!-- Title -->
-  <text
-    id="${titleId}"
-    x="${tX}" y="${titleY}"
-    font-family="${fontStack}"
-    font-size="${s.titleSize}"
-    font-weight="800"
-    fill="${s.titleColor}"
-    text-anchor="${anchor}"
-    dominant-baseline="auto"
-    ${lsAttr}
-    ${titleClipAttr}
-  >${escXml(s.title)}</text>
-
-  ${cursorEl}
-
-  <!-- Subtitle -->
-  <text
-    id="${subtitleId}"
-    x="${tX}" y="${subtitleY}"
-    font-family="${fontStack}"
-    font-size="${s.subtitleSize}"
-    fill="${s.subtitleColor}"
-    text-anchor="${anchor}"
-    dominant-baseline="auto"
-    ${lsAttr ? `letter-spacing="${Math.round(s.letterSpacing * 0.3)}"` : ''}
-  >${escXml(s.subtitle)}</text>
-</g>
-
-<!-- Border overlay -->
-<rect width="${W}" height="${H}" rx="${s.radius}" fill="none" ${borderAttr}/>
-</svg>`;
-
-  return svgStr;
+  const lsAttr=s.letterSpacing!==0?`letter-spacing="${s.letterSpacing}"`:'';
+  const borderAttr=s.borderEnabled?`stroke="${s.borderColor}" stroke-width="1"`:'';
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img"><defs><clipPath id="banner-clip"><rect width="${W}" height="${H}" rx="${s.radius}"/></clipPath><style>*{box-sizing:border-box}${textAnimCSS}</style></defs><g clip-path="url(#banner-clip)">${buildGradientDef(s)}${buildPattern(s)}${shimmerDef}${twClipDef}${buildWave(s)}${eyebrowSVG}<text id="${tId}" x="${tX}" y="${titleY}" font-family="${fontStack}" font-size="${s.titleSize}" font-weight="800" fill="${s.titleColor}" text-anchor="${anchor}" dominant-baseline="auto" ${lsAttr} ${titleClipAttr}>${escXml(s.title)}</text>${cursorEl}<text id="${sId}" x="${tX}" y="${subtitleY}" font-family="${fontStack}" font-size="${s.subtitleSize}" fill="${s.subtitleColor}" text-anchor="${anchor}" dominant-baseline="auto" ${lsAttr?`letter-spacing="${Math.round(s.letterSpacing*0.3)}"`:''} >${escXml(s.subtitle)}</text></g><rect width="${W}" height="${H}" rx="${s.radius}" fill="none" ${borderAttr}/></svg>`;
 }
 
 /* ══════════════════════════════════════════
-   BADGE BUILDER
+   README COMPILER
 ══════════════════════════════════════════ */
 
-function buildBadgePreviewHTML(badge) {
-  const bg    = badge.bg    || badge.color + '33';
-  const color = badge.textColor || badge.color;
-  return `<span class="readme-badge-pill" style="background:${bg};color:${color};border:1.5px solid ${color}44;">
-    <span style="width:8px;height:8px;border-radius:50%;background:${color};display:inline-block;flex-shrink:0;"></span>
-    ${escXml(badge.label)}${badge.message ? ` &nbsp;${escXml(badge.message)}` : ''}
-  </span>`;
-}
-
+/** Build a Shields.io badge markdown string */
 function buildBadgeMarkdown(badge) {
-  // Use Shields.io style badge markdown (static label for display)
   const label   = encodeURIComponent(badge.label   || '');
   const message = encodeURIComponent(badge.message || badge.label || '');
-  const color   = (badge.color || '#58a6ff').replace('#', '');
+  const color   = (badge.color || '#58a6ff').replace('#','');
   return `![${badge.label}](https://img.shields.io/badge/${label}-${message}-${color}?style=flat-square)`;
 }
 
-/* ══════════════════════════════════════════
-   EXPORT / CLIPBOARD HELPERS
-══════════════════════════════════════════ */
-
-function getSVGString() {
-  return buildSVG(state);
-}
-
-function getMarkdown() {
-  const lines = [`<div align="center">`, ``, `![Banner](./github-banner.svg)`, ``];
+/** Compile the full README.md string from current state */
+function compileReadme() {
+  const lines = [];
+  const bannerMd = `<div align="center">\n\n![Banner](./github-banner.svg)\n\n</div>`;
+  lines.push(bannerMd);
   if (state.badges.length > 0) {
-    lines.push(state.badges.map(b => buildBadgeMarkdown(b)).join(' '));
     lines.push('');
+    lines.push(`<div align="center">\n\n${state.badges.map(buildBadgeMarkdown).join(' ')}\n\n</div>`);
   }
-  lines.push(`</div>`);
+  lines.push('');
+
+  for (const section of state.sections) {
+    if (!section.enabled) continue;
+    const def = SECTION_DEFS[section.defId] || SECTION_DEFS.custom;
+    const d = section.data;
+
+    if (section.defId === 'intro') {
+      lines.push(`## ${def.emoji} About Me\n`);
+      if (d.bio)         lines.push(d.bio + '\n');
+      const facts = [];
+      if (d.location)    facts.push(`- 📍 Based in **${d.location}**`);
+      if (d.currentWork) facts.push(`- 🔭 Currently working on **${d.currentWork}**`);
+      if (d.learning)    facts.push(`- 🌱 Learning **${d.learning}**`);
+      if (d.funFact)     facts.push(`- ⚡ Fun fact: ${d.funFact}`);
+      if (facts.length)  lines.push(facts.join('\n') + '\n');
+
+    } else if (section.defId === 'techstack') {
+      lines.push(`## ${def.emoji} Tech Stack\n`);
+      if (state.badges.length > 0) {
+        lines.push(state.badges.map(buildBadgeMarkdown).join(' ') + '\n');
+      }
+      if (d.techBody && d.techBody.trim()) {
+        lines.push(d.techBody + '\n');
+      }
+
+    } else if (section.defId === 'projects') {
+      lines.push(`## ${def.emoji} Featured Projects\n`);
+      const projects = Array.isArray(d.projects) ? d.projects : [];
+      if (projects.length > 0) {
+        for (const p of projects) {
+          lines.push(`### [${p.name || 'Project'}](${p.url || '#'})\n`);
+          if (p.desc) lines.push(p.desc + '\n');
+          if (p.tech) lines.push(`**Stack:** ${p.tech}\n`);
+        }
+      } else {
+        lines.push('> Add your featured projects using the editor on the right.\n');
+      }
+
+    } else if (section.defId === 'install') {
+      lines.push(`## ${def.emoji} Installation\n`);
+      if (d.installBody && d.installBody.trim()) lines.push(d.installBody + '\n');
+
+    } else if (section.defId === 'stats') {
+      lines.push(`## ${def.emoji} GitHub Stats\n`);
+      const user  = d.githubUser || 'your-username';
+      const theme = d.statsTheme || 'dark';
+      lines.push(`<div align="center">\n`);
+      lines.push(`![GitHub Stats](https://github-readme-stats.vercel.app/api?username=${user}&show_icons=true&theme=${theme}&hide_border=true)\n`);
+      lines.push(`![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=${user}&layout=compact&theme=${theme}&hide_border=true)\n`);
+      lines.push(`</div>\n`);
+
+    } else if (section.defId === 'links') {
+      lines.push(`## ${def.emoji} Connect\n`);
+      const links = Array.isArray(d.links) ? d.links : [];
+      if (links.length > 0) {
+        lines.push(links.map(l => `[![${l.label}](https://img.shields.io/badge/${encodeURIComponent(l.label)}-${(l.color||'58a6ff').replace('#','')}?style=for-the-badge)](${l.url})`).join(' ') + '\n');
+      } else {
+        lines.push('> Add your social links using the editor on the right.\n');
+      }
+
+    } else if (section.defId === 'custom') {
+      const title = d.customTitle || 'My Section';
+      lines.push(`## ${title}\n`);
+      if (d.customBody && d.customBody.trim()) lines.push(d.customBody + '\n');
+    }
+  }
+
+  lines.push('---\n');
+  lines.push(`<div align="center">\n\nMade with ❤️ using [BannerForge](https://github.com/your-username/bannerforge)\n\n</div>`);
+
   return lines.join('\n');
 }
 
-function getDataURI() {
-  const svg = getSVGString();
-  const encoded = encodeURIComponent(svg);
-  return `data:image/svg+xml;charset=utf-8,${encoded}`;
+/** Minimal but functional Markdown→HTML renderer for preview */
+function markdownToHTML(md) {
+  let html = md;
+  // Escape HTML entities first (but preserve our intentional <div> and <img> blocks)
+  // We'll process line by line for block elements
+  const lines = html.split('\n');
+  const out = [];
+  let inPre = false, inUl = false, inOl = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i];
+
+    if (line.startsWith('```')) {
+      if (!inPre) { out.push('<pre><code>'); inPre = true; }
+      else { out.push('</code></pre>'); inPre = false; }
+      continue;
+    }
+    if (inPre) { out.push(escHTML(line)); continue; }
+
+    // Close open lists if needed
+    if (inUl && !line.match(/^[-*+] /)) { out.push('</ul>'); inUl = false; }
+    if (inOl && !line.match(/^\d+\. /)) { out.push('</ol>'); inOl = false; }
+
+    // Block elements
+    if (line.startsWith('# '))    { out.push(`<h1>${inlineMarkdown(line.slice(2))}</h1>`); continue; }
+    if (line.startsWith('## '))   { out.push(`<h2>${inlineMarkdown(line.slice(3))}</h2>`); continue; }
+    if (line.startsWith('### '))  { out.push(`<h3>${inlineMarkdown(line.slice(4))}</h3>`); continue; }
+    if (line.startsWith('> '))    { out.push(`<blockquote><p>${inlineMarkdown(line.slice(2))}</p></blockquote>`); continue; }
+    if (line.startsWith('---'))   { out.push('<hr>'); continue; }
+    if (line.match(/^[-*+] /))    { if(!inUl){out.push('<ul>');inUl=true;} out.push(`<li>${inlineMarkdown(line.slice(2))}</li>`); continue; }
+    if (line.match(/^\d+\. /))    { if(!inOl){out.push('<ol>');inOl=true;} out.push(`<li>${inlineMarkdown(line.replace(/^\d+\. /,''))}</li>`); continue; }
+    // Passthrough HTML divs/imgs
+    if (line.startsWith('<div') || line.startsWith('</div>') || line.startsWith('<img') || line.startsWith('![')) {
+      // Convert bare ![alt](url) image markdown
+      line = line.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">');
+      out.push(line);
+      continue;
+    }
+    if (line.trim() === '') { out.push('<br>'); continue; }
+    out.push(`<p>${inlineMarkdown(line)}</p>`);
+  }
+  if (inUl) out.push('</ul>');
+  if (inOl) out.push('</ol>');
+  if (inPre) out.push('</code></pre>');
+
+  return out.join('\n');
 }
 
-function getHTMLSnippet() {
-  const svg = getSVGString();
-  return `<div align="center">\n\n${svg}\n\n</div>`;
+function escHTML(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function inlineMarkdown(str) {
+  // Bold, italic, inline code, links
+  return str
+    .replace(/`([^`]+)`/g,     '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g,   '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>');
+}
+
+/* ══════════════════════════════════════════
+   BADGE PREVIEW
+══════════════════════════════════════════ */
+function buildBadgePreviewHTML(badge) {
+  const bg = badge.bg || badge.color+'33', color = badge.textColor || badge.color;
+  return `<span class="readme-badge-pill" style="background:${bg};color:${color};border:1.5px solid ${color}44;"><span style="width:8px;height:8px;border-radius:50%;background:${color};display:inline-block;flex-shrink:0;"></span> ${escXml(badge.label)}${badge.message?` &nbsp;${escXml(badge.message)}`:''}</span>`;
+}
+
+/* ══════════════════════════════════════════
+   EXPORT / CLIPBOARD
+══════════════════════════════════════════ */
+function getSVGString()   { return buildSVG(state); }
+function getDataURI()     { return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(getSVGString())}`; }
+function getHTMLSnippet() { return `<div align="center">\n\n${getSVGString()}\n\n</div>`; }
+function getBannerMarkdown() {
+  const lines = [`<div align="center">`,``,`![Banner](./github-banner.svg)`,``];
+  if (state.badges.length>0) { lines.push(state.badges.map(buildBadgeMarkdown).join(' ')); lines.push(''); }
+  lines.push(`</div>`); return lines.join('\n');
 }
 
 function getCurrentCode() {
-  switch (state.activeTab) {
-    case 'markdown':  return getMarkdown();
-    case 'svg-code':  return getSVGString();
-    case 'data-uri':  return getDataURI();
-    case 'html':      return getHTMLSnippet();
-    default:          return getMarkdown();
+  switch(state.activeTab) {
+    case 'markdown':    return getBannerMarkdown();
+    case 'svg-code':    return getSVGString();
+    case 'data-uri':    return getDataURI();
+    case 'html':        return getHTMLSnippet();
+    case 'readme-full': return compileReadme();
+    default:            return getBannerMarkdown();
   }
 }
 
 function downloadSVG() {
-  const svg  = getSVGString();
-  const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
-  triggerDownload(blob, 'github-banner.svg');
-  showToast('SVG downloaded!', 'success');
+  const blob = new Blob([getSVGString()],{type:'image/svg+xml;charset=utf-8'});
+  triggerDownload(blob,'github-banner.svg');
+  showToast('SVG downloaded!','success');
 }
 
 function downloadPNG() {
-  const scale = 2;
-  const svg   = getSVGString();
-  const W     = state.width * scale;
-  const H     = state.height * scale;
-  const img   = new Image();
-  const blob  = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
-  const url   = URL.createObjectURL(blob);
+  const scale=2, svg=getSVGString();
+  const img=new Image(), blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'}), url=URL.createObjectURL(blob);
+  img.onload=()=>{
+    const canvas=document.getElementById('export-canvas');
+    canvas.width=state.width*scale; canvas.height=state.height*scale;
+    const ctx=canvas.getContext('2d'); ctx.scale(scale,scale);
+    ctx.drawImage(img,0,0,state.width,state.height);
+    canvas.toBlob(pngBlob=>{ triggerDownload(pngBlob,'github-banner.png'); showToast('PNG 2× downloaded!','success'); URL.revokeObjectURL(url); },'image/png');
+  };
+  img.onerror=()=>{ showToast('PNG export failed — try SVG.','error'); URL.revokeObjectURL(url); };
+  img.src=url;
+}
 
-  img.onload = () => {
-    const canvas = document.getElementById('export-canvas');
-    canvas.width  = W;
-    canvas.height = H;
-    const ctx = canvas.getContext('2d');
-    ctx.scale(scale, scale);
-    ctx.drawImage(img, 0, 0, state.width, state.height);
-    canvas.toBlob(pngBlob => {
-      triggerDownload(pngBlob, 'github-banner.png');
-      showToast('PNG 2× downloaded!', 'success');
-      URL.revokeObjectURL(url);
-    }, 'image/png');
-  };
-  img.onerror = () => {
-    showToast('PNG export failed — try SVG instead.', 'error');
-    URL.revokeObjectURL(url);
-  };
-  img.src = url;
+function downloadReadme() {
+  const blob = new Blob([compileReadme()],{type:'text/markdown;charset=utf-8'});
+  triggerDownload(blob,'README.md');
+  showToast('README.md downloaded!','success');
 }
 
 function triggerDownload(blob, filename) {
-  const a   = document.createElement('a');
-  a.href    = URL.createObjectURL(blob);
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 
 async function copyToClipboard(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    showToast('Copied to clipboard!', 'success');
-  } catch {
-    // Fallback
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.cssText = 'position:fixed;opacity:0;';
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    showToast('Copied!', 'success');
-  }
+  try { await navigator.clipboard.writeText(text); showToast('Copied!','success'); }
+  catch { const ta=document.createElement('textarea'); ta.value=text; ta.style.cssText='position:fixed;opacity:0;'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('Copied!','success'); }
 }
 
 /* ══════════════════════════════════════════
-   TOAST NOTIFICATION
+   TOAST
 ══════════════════════════════════════════ */
-
-let toastTimer = null;
-function showToast(msg, type = '') {
-  const toast = document.getElementById('toast');
-  toast.textContent = msg;
-  toast.className = `toast ${type}`;
-  void toast.offsetWidth; // reflow
-  toast.classList.add('show');
-  if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+let toastTimer=null;
+function showToast(msg,type='') {
+  const t=document.getElementById('toast'); t.textContent=msg; t.className=`toast ${type}`;
+  void t.offsetWidth; t.classList.add('show');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
 }
 
 /* ══════════════════════════════════════════
-   RENDER / UPDATE
+   RENDER
 ══════════════════════════════════════════ */
-
 function renderBanner() {
-  const svg = buildSVG(state);
-  const container = document.getElementById('svg-container');
-  container.innerHTML = svg;
+  document.getElementById('svg-container').innerHTML = buildSVG(state);
   updateCodeOutput();
 }
 
 function renderBadgeRow() {
-  const row = document.getElementById('badge-row-preview');
-  if (state.badges.length === 0) {
-    row.innerHTML = '';
-    return;
-  }
-  row.innerHTML = state.badges.map(b => buildBadgePreviewHTML(b)).join('');
+  const row=document.getElementById('badge-row-preview');
+  row.innerHTML = state.badges.length ? state.badges.map(buildBadgePreviewHTML).join('') : '';
 }
 
 function updateCodeOutput() {
-  const pre = document.getElementById('code-output');
-  pre.textContent = getCurrentCode();
+  document.getElementById('code-output').textContent = getCurrentCode();
+}
+
+function renderReadmeFull() {
+  const md = compileReadme();
+  // Rendered view
+  document.getElementById('readme-rendered-body').innerHTML = markdownToHTML(md);
+  // Raw view
+  document.getElementById('readme-raw-output').textContent = md;
+  // Update the breadcrumb name if section has intro data
+  const intro = state.sections.find(s=>s.defId==='intro');
+  if (intro && intro.data.bio) {
+    // Try to extract a name from banner title
+  }
+  document.getElementById('readme-name-display').textContent = state.title.replace(/[^\w\s-]/g,'').trim().toLowerCase().replace(/\s+/g,'-') || 'repository';
 }
 
 function renderActiveBadgeList() {
-  const list  = document.getElementById('badge-list');
-  const count = document.getElementById('badge-count');
-
-  count.textContent = state.badges.length;
-
-  if (state.badges.length === 0) {
-    list.innerHTML = '<p class="empty-state">No badges added yet</p>';
-    return;
-  }
-
-  list.innerHTML = state.badges.map((b, i) => `
-<div class="active-badge-item">
-  <span class="badge-preview" style="color:${b.textColor || b.color};">${escXml(b.label)}${b.message ? ' ' + escXml(b.message) : ''}</span>
-  <button class="badge-remove" data-idx="${i}" title="Remove badge" aria-label="Remove ${b.label} badge">×</button>
-</div>`).join('');
-
-  list.querySelectorAll('.badge-remove').forEach(btn => {
-    btn.addEventListener('click', e => {
-      const idx = parseInt(e.currentTarget.dataset.idx);
-      state.badges.splice(idx, 1);
-      saveState();
-      renderActiveBadgeList();
-      renderBadgeRow();
-      updateCodeOutput();
+  const list=document.getElementById('badge-list'), count=document.getElementById('badge-count');
+  count.textContent=state.badges.length;
+  if (!state.badges.length) { list.innerHTML='<p class="empty-state">No badges added yet</p>'; return; }
+  list.innerHTML=state.badges.map((b,i)=>`<div class="active-badge-item"><span class="badge-preview" style="color:${b.textColor||b.color};">${escXml(b.label)}${b.message?' '+escXml(b.message):''}</span><button class="badge-remove" data-idx="${i}" title="Remove" aria-label="Remove ${b.label}">×</button></div>`).join('');
+  list.querySelectorAll('.badge-remove').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      state.badges.splice(parseInt(e.currentTarget.dataset.idx),1);
+      saveState(); renderActiveBadgeList(); renderBadgeRow(); updateCodeOutput();
     });
   });
+}
+
+/* ══════════════════════════════════════════
+   SECTION LIST UI
+══════════════════════════════════════════ */
+function renderSectionList() {
+  const list = document.getElementById('section-list');
+  if (!state.sections.length) { list.innerHTML='<p class="empty-state">No sections yet</p>'; return; }
+
+  list.innerHTML = state.sections.map((sec,i) => {
+    const def = SECTION_DEFS[sec.defId] || SECTION_DEFS.custom;
+    return `<div class="section-item${sec.enabled?'':' disabled'}${state.activeSectionId===sec.id?' active':''}" data-id="${sec.id}" draggable="true">
+      <div class="section-drag" title="Drag to reorder"><span></span><span></span><span></span></div>
+      <input type="checkbox" class="toggle section-toggle" ${sec.enabled?'checked':''} data-id="${sec.id}" title="Toggle section">
+      <span class="section-emoji">${def.emoji}</span>
+      <span class="section-name">${def.label}</span>
+      <button class="btn-icon section-delete" data-id="${sec.id}" title="Delete section" aria-label="Delete ${def.label}">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>`;
+  }).join('');
+
+  // Click to select
+  list.querySelectorAll('.section-item').forEach(el=>{
+    el.addEventListener('click', e=>{
+      if (e.target.closest('.section-toggle,.section-delete,.section-drag')) return;
+      state.activeSectionId = el.dataset.id;
+      renderSectionList();
+      renderSectionEditor();
+      saveState();
+    });
+  });
+
+  // Toggle enable
+  list.querySelectorAll('.section-toggle').forEach(cb=>{
+    cb.addEventListener('change', e=>{
+      e.stopPropagation();
+      const sec = state.sections.find(s=>s.id===cb.dataset.id);
+      if (sec) { sec.enabled = cb.checked; saveState(); renderSectionList(); renderReadmeFull(); }
+    });
+  });
+
+  // Delete
+  list.querySelectorAll('.section-delete').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      e.stopPropagation();
+      const id = btn.dataset.id;
+      state.sections = state.sections.filter(s=>s.id!==id);
+      if (state.activeSectionId===id) state.activeSectionId = state.sections[0]?.id||null;
+      saveState(); renderSectionList(); renderSectionEditor(); renderReadmeFull();
+    });
+  });
+
+  // Drag & drop reorder
+  let dragId = null;
+  list.querySelectorAll('.section-item').forEach(el=>{
+    el.addEventListener('dragstart', e=>{ dragId=el.dataset.id; el.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; });
+    el.addEventListener('dragend',   ()=>{ el.classList.remove('dragging'); dragId=null; list.querySelectorAll('.section-item').forEach(x=>x.classList.remove('drag-over')); });
+    el.addEventListener('dragover',  e=>{ e.preventDefault(); el.classList.add('drag-over'); });
+    el.addEventListener('dragleave', ()=>el.classList.remove('drag-over'));
+    el.addEventListener('drop', e=>{
+      e.preventDefault(); el.classList.remove('drag-over');
+      if (!dragId||dragId===el.dataset.id) return;
+      const fromIdx=state.sections.findIndex(s=>s.id===dragId);
+      const toIdx  =state.sections.findIndex(s=>s.id===el.dataset.id);
+      const [moved]=state.sections.splice(fromIdx,1);
+      state.sections.splice(toIdx,0,moved);
+      saveState(); renderSectionList(); renderReadmeFull();
+    });
+  });
+}
+
+/* ══════════════════════════════════════════
+   SECTION EDITOR
+══════════════════════════════════════════ */
+function renderSectionEditor() {
+  const empty  = document.getElementById('section-editor-empty');
+  const fields = document.getElementById('section-editor-fields');
+
+  const sec = state.sections.find(s=>s.id===state.activeSectionId);
+  if (!sec) { empty.style.display=''; fields.style.display='none'; return; }
+
+  empty.style.display='none'; fields.style.display='';
+  const def = SECTION_DEFS[sec.defId] || SECTION_DEFS.custom;
+  const d = sec.data;
+
+  let html = `<div class="section-editor-header">
+    <span class="section-editor-emoji">${def.emoji}</span>
+    <span class="section-editor-title">${def.label}</span>
+  </div>`;
+
+  if (sec.defId === 'intro') {
+    html += field('Bio / Description', 'textarea', 'se-bio', d.bio||'', 'A brief intro about yourself.');
+    html += field('Location', 'text', 'se-location', d.location||'', 'e.g. San Francisco, CA 🌁');
+    html += field('Currently Working On', 'text', 'se-currentWork', d.currentWork||'', 'Your current project or role');
+    html += field('Currently Learning', 'text', 'se-learning', d.learning||'', 'e.g. Rust, WebAssembly');
+    html += field('Fun Fact', 'text', 'se-funFact', d.funFact||'', 'Something interesting about you');
+
+  } else if (sec.defId === 'techstack') {
+    html += `<p style="font-size:11.5px;color:var(--text-secondary);line-height:1.5;margin-bottom:10px;">Your active badges (from the left panel) are automatically included in this section. Add extra context below.</p>`;
+    html += field('Additional Notes', 'textarea', 'se-techBody', d.techBody||'', 'Optional extra text or tools not covered by badges.');
+
+  } else if (sec.defId === 'projects') {
+    html += `<p style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Add projects to feature in your README.</p>`;
+    const projects = Array.isArray(d.projects)?d.projects:[];
+    html += `<div class="links-list" id="se-projects-list">${projects.map((p,i)=>`<div class="link-item"><span class="link-item-text">${escXml(p.name||'Project')}</span><button class="btn-icon" data-remove-proj="${i}" title="Remove">×</button></div>`).join('')}</div>`;
+    html += field('Project Name','text','se-proj-name','','e.g. My Awesome App');
+    html += field('URL','text','se-proj-url','','https://github.com/username/repo');
+    html += field('Description','text','se-proj-desc','','Short description of the project');
+    html += field('Tech Stack','text','se-proj-tech','','e.g. React, Node.js, PostgreSQL');
+    html += `<button class="btn-secondary full-width" id="btn-add-project" style="margin-top:8px;">+ Add Project</button>`;
+
+  } else if (sec.defId === 'install') {
+    html += `<div class="markdown-toolbar" id="md-toolbar-install">${mdToolbarButtons('se-installBody')}</div>`;
+    html += field('Installation Instructions', 'textarea', 'se-installBody', d.installBody||'', 'Markdown supported. Use ```bash for code blocks.');
+
+  } else if (sec.defId === 'stats') {
+    html += field('GitHub Username', 'text', 'se-githubUser', d.githubUser||'', 'Your GitHub username (no @)');
+    html += `<div class="control-row"><label class="field-label">Stats Theme</label><select class="select-input" id="se-statsTheme">${['dark','radical','merko','gruvbox','tokyonight','onedark','cobalt','synthwave','highcontrast','dracula'].map(t=>`<option value="${t}"${d.statsTheme===t?' selected':''}>${t}</option>`).join('')}</select></div>`;
+    html += `<p class="field-hint">Stats cards use github-readme-stats. Enter your username above to generate them.</p>`;
+
+  } else if (sec.defId === 'links') {
+    html += `<p style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Build your contact/social links row.</p>`;
+    const links = Array.isArray(d.links)?d.links:[];
+    html += `<div class="links-list" id="se-links-list">${links.map((l,i)=>`<div class="link-item"><span class="link-item-text">${escXml(l.label)}</span><button class="btn-icon" data-remove-link="${i}" title="Remove">×</button></div>`).join('')}</div>`;
+    html += field('Label', 'text', 'se-link-label', '', 'e.g. Twitter, LinkedIn, Portfolio');
+    html += field('URL', 'text', 'se-link-url', '', 'https://...');
+    html += `<div class="control-row row-inline"><label class="control-label">Badge Color</label><input type="color" class="color-pick" id="se-link-color" value="#58a6ff"></div>`;
+    html += `<button class="btn-secondary full-width" id="btn-add-link" style="margin-top:8px;">+ Add Link</button>`;
+
+  } else if (sec.defId === 'custom') {
+    html += field('Section Title', 'text', 'se-customTitle', d.customTitle||'', 'e.g. 🎮 My Projects');
+    html += `<div class="markdown-toolbar">${mdToolbarButtons('se-customBody')}</div>`;
+    html += field('Content (Markdown)', 'textarea', 'se-customBody', d.customBody||'', 'Full markdown supported.');
+  }
+
+  fields.innerHTML = html;
+  bindSectionEditorEvents(sec);
+}
+
+function field(label, type, id, value, hint='') {
+  if (type==='textarea') return `<div class="control-row"><label class="field-label" for="${id}">${label}</label><textarea class="textarea-input" id="${id}" placeholder="${escXml(hint)}" rows="4">${escXml(value)}</textarea></div>`;
+  return `<div class="control-row"><label class="field-label" for="${id}">${label}</label><input type="text" class="text-input" id="${id}" value="${escXml(value)}" placeholder="${escXml(hint)}"></div>`;
+}
+
+function mdToolbarButtons(targetId) {
+  const btns = [['**B**','**','**'],['_I_','_','_'],['`code`','`','`'],['[link](url)','[','](url)'],['```\nblock\n```','```\n','\n```']];
+  return btns.map(([label,pre,post])=>`<button type="button" class="md-btn" data-target="${targetId}" data-pre="${escXml(pre)}" data-post="${escXml(post)}">${label}</button>`).join('');
+}
+
+function bindSectionEditorEvents(sec) {
+  const d = sec.data;
+  function autosave(key, el) {
+    if (!el) return;
+    el.addEventListener('input', ()=>{ d[key]=el.value; saveState(); renderReadmeFull(); });
+  }
+
+  if (sec.defId==='intro') {
+    autosave('bio',         document.getElementById('se-bio'));
+    autosave('location',    document.getElementById('se-location'));
+    autosave('currentWork', document.getElementById('se-currentWork'));
+    autosave('learning',    document.getElementById('se-learning'));
+    autosave('funFact',     document.getElementById('se-funFact'));
+
+  } else if (sec.defId==='techstack') {
+    autosave('techBody', document.getElementById('se-techBody'));
+
+  } else if (sec.defId==='install') {
+    autosave('installBody', document.getElementById('se-installBody'));
+    bindMdToolbar('se-installBody');
+
+  } else if (sec.defId==='stats') {
+    autosave('githubUser', document.getElementById('se-githubUser'));
+    const themeEl = document.getElementById('se-statsTheme');
+    if (themeEl) themeEl.addEventListener('change',()=>{ d.statsTheme=themeEl.value; saveState(); renderReadmeFull(); });
+
+  } else if (sec.defId==='links') {
+    // Remove link
+    document.querySelectorAll('[data-remove-link]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const idx=parseInt(btn.dataset.removeLink);
+        if (!Array.isArray(d.links)) d.links=[];
+        d.links.splice(idx,1); saveState(); renderSectionEditor(); renderReadmeFull();
+      });
+    });
+    // Add link
+    const addBtn = document.getElementById('btn-add-link');
+    if (addBtn) addBtn.addEventListener('click',()=>{
+      const label = (document.getElementById('se-link-label')?.value||'').trim();
+      const url   = (document.getElementById('se-link-url')?.value||'').trim();
+      const color = document.getElementById('se-link-color')?.value||'#58a6ff';
+      if (!label||!url) { showToast('Enter a label and URL','error'); return; }
+      if (!Array.isArray(d.links)) d.links=[];
+      d.links.push({label,url,color});
+      saveState(); renderSectionEditor(); renderReadmeFull();
+      showToast(`${label} link added`,'success');
+    });
+
+  } else if (sec.defId==='projects') {
+    document.querySelectorAll('[data-remove-proj]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const idx=parseInt(btn.dataset.removeProj);
+        if (!Array.isArray(d.projects)) d.projects=[];
+        d.projects.splice(idx,1); saveState(); renderSectionEditor(); renderReadmeFull();
+      });
+    });
+    const addBtn = document.getElementById('btn-add-project');
+    if (addBtn) addBtn.addEventListener('click',()=>{
+      const name = (document.getElementById('se-proj-name')?.value||'').trim();
+      const url  = (document.getElementById('se-proj-url')?.value||'').trim();
+      const desc = (document.getElementById('se-proj-desc')?.value||'').trim();
+      const tech = (document.getElementById('se-proj-tech')?.value||'').trim();
+      if (!name) { showToast('Enter a project name','error'); return; }
+      if (!Array.isArray(d.projects)) d.projects=[];
+      d.projects.push({name,url,desc,tech});
+      saveState(); renderSectionEditor(); renderReadmeFull();
+      showToast(`${name} added`,'success');
+    });
+
+  } else if (sec.defId==='custom') {
+    autosave('customTitle', document.getElementById('se-customTitle'));
+    autosave('customBody',  document.getElementById('se-customBody'));
+    bindMdToolbar('se-customBody');
+  }
+
+  // Markdown toolbar buttons (generic, bound on data-target)
+  document.querySelectorAll('.md-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const targetId = btn.dataset.target;
+      const ta = document.getElementById(targetId);
+      if (!ta) return;
+      const pre=btn.dataset.pre, post=btn.dataset.post;
+      const start=ta.selectionStart, end=ta.selectionEnd;
+      const selected=ta.value.slice(start,end);
+      ta.value=ta.value.slice(0,start)+pre+selected+post+ta.value.slice(end);
+      ta.selectionStart=start+pre.length; ta.selectionEnd=start+pre.length+selected.length;
+      ta.focus(); ta.dispatchEvent(new Event('input'));
+    });
+  });
+}
+
+function bindMdToolbar(targetId) {
+  // Already handled generically in renderSectionEditor via event delegation
 }
 
 /* ══════════════════════════════════════════
    STATE PERSISTENCE
 ══════════════════════════════════════════ */
-
 function saveState() {
-  try {
-    localStorage.setItem('bannerforge-state', JSON.stringify(state));
-  } catch (e) { /* Storage might be unavailable */ }
+  try { localStorage.setItem('bannerforge-v2-state', JSON.stringify(state)); } catch(e){}
 }
 
 function loadSavedState() {
   try {
-    const saved = localStorage.getItem('bannerforge-state');
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      // Merge so new default keys don't get lost
-      state = Object.assign(deepClone(DEFAULT_STATE), parsed);
-      return true;
-    }
-  } catch (e) { /* Corrupt state */ }
+    const saved = localStorage.getItem('bannerforge-v2-state');
+    if (saved) { state = Object.assign(deepClone(DEFAULT_STATE), JSON.parse(saved)); return true; }
+  } catch(e){}
   return false;
 }
 
 /* ══════════════════════════════════════════
-   RANDOMIZE
+   RANDOMIZE & TEMPLATE
 ══════════════════════════════════════════ */
-
-function randomFromArr(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
-
-function randomHex() {
-  return '#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0');
-}
+function randomFromArr(a) { return a[Math.floor(Math.random()*a.length)]; }
+function randomHex() { return '#'+Math.floor(Math.random()*0xffffff).toString(16).padStart(6,'0'); }
 
 function randomizeDesign() {
-  const tmpl = randomFromArr(TEMPLATES);
-  applyTemplate(tmpl, false);
-
-  // Extra random twists
-  state.gradAngle   = Math.round(Math.random() * 360);
-  state.radius      = Math.round(Math.random() * 24);
-  state.letterSpacing = parseFloat((Math.random() * 4 - 1).toFixed(1));
-
-  const palettes = [
-    ['#0d1117', '#1a1a2e', '#16213e'],
-    ['#ff6b6b', '#ffa37c', '#764ba2'],
-    ['#020c03', '#0a1a0b', '#0d1b0e'],
-    ['#1a0a2e', '#2d1b69', '#11071f'],
-    ['#f8fafc', '#eef2ff', '#f0f9ff'],
-    ['#0a0a0a', '#1a1a1a', '#0f1923'],
-  ];
-  const pal = randomFromArr(palettes);
-  state.grad1 = pal[0]; state.grad2 = pal[1]; state.grad3 = pal[2];
-
-  state.waveColor = randomHex();
-  state.activeTemplate = null;
-
-  syncAllControls();
-  renderBanner();
-  saveState();
-  showToast('🎲 Randomized!', 'success');
+  const tmpl=randomFromArr(TEMPLATES); applyTemplate(tmpl,false);
+  state.gradAngle=Math.round(Math.random()*360); state.radius=Math.round(Math.random()*24); state.letterSpacing=parseFloat((Math.random()*4-1).toFixed(1));
+  const pals=[['#0d1117','#1a1a2e','#16213e'],['#ff6b6b','#ffa37c','#764ba2'],['#020c03','#0a1a0b','#0d1b0e'],['#1a0a2e','#2d1b69','#11071f'],['#f8fafc','#eef2ff','#f0f9ff'],['#0a0a0a','#1a1a1a','#0f1923']];
+  const pal=randomFromArr(pals); state.grad1=pal[0]; state.grad2=pal[1]; state.grad3=pal[2];
+  state.waveColor=randomHex(); state.activeTemplate=null;
+  syncAllControls(); renderBanner(); saveState(); showToast('🎲 Randomized!','success');
 }
 
-/* ══════════════════════════════════════════
-   TEMPLATE APPLICATION
-══════════════════════════════════════════ */
-
-function applyTemplate(tmpl, save = true) {
-  // Merge template state over defaults, preserve badges
-  const savedBadges = state.badges;
-  state = Object.assign(deepClone(DEFAULT_STATE), deepClone(tmpl.state));
-  state.badges = savedBadges;
-  state.activeTemplate = tmpl.id;
-
-  syncAllControls();
-  renderBanner();
-  renderBadgeRow();
-
-  // Update active template card
-  document.querySelectorAll('.template-card').forEach(el => {
-    el.classList.toggle('active', el.dataset.id === tmpl.id);
-  });
-
-  if (save) saveState();
+function applyTemplate(tmpl,save=true) {
+  const savedBadges=state.badges, savedSections=state.sections, savedMode=state.appMode, savedReadmeType=state.readmeType;
+  state=Object.assign(deepClone(DEFAULT_STATE),deepClone(tmpl.state));
+  state.badges=savedBadges; state.sections=savedSections; state.appMode=savedMode; state.readmeType=savedReadmeType;
+  state.activeTemplate=tmpl.id;
+  syncAllControls(); renderBanner(); renderBadgeRow();
+  document.querySelectorAll('.template-card').forEach(el=>el.classList.toggle('active',el.dataset.id===tmpl.id));
+  if(save) saveState();
 }
 
 /* ══════════════════════════════════════════
    SYNC CONTROLS → STATE
 ══════════════════════════════════════════ */
-
-/** Sync all DOM controls to match current state */
 function syncAllControls() {
-  // Helper to set value safely
-  const setVal = (id, val) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    if (el.type === 'checkbox') el.checked = !!val;
-    else el.value = val;
-  };
-  const setDisp = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = val;
-  };
-
-  setVal('ctrl-width',  state.width);  setDisp('val-width', state.width + 'px');
-  setVal('ctrl-height', state.height); setDisp('val-height', state.height + 'px');
-  setVal('ctrl-radius', state.radius); setDisp('val-radius', state.radius + 'px');
-  setVal('ctrl-border', state.borderEnabled);
-  setVal('ctrl-border-color', state.borderColor);
-
-  setVal('ctrl-title',    state.title);
-  setVal('ctrl-subtitle', state.subtitle);
-  setVal('ctrl-eyebrow',  state.eyebrow);
-  setVal('ctrl-eyebrow-show', state.eyebrowShow);
-
-  setVal('ctrl-font',      state.font);
-  setVal('ctrl-title-size', state.titleSize); setDisp('val-title-size', state.titleSize + 'px');
-  setVal('ctrl-sub-size',  state.subtitleSize); setDisp('val-sub-size', state.subtitleSize + 'px');
-  setVal('ctrl-spacing',   state.letterSpacing); setDisp('val-spacing', state.letterSpacing + 'px');
-  setVal('ctrl-title-color', state.titleColor);
-  setVal('ctrl-title-color-hex', state.titleColor);
-  setVal('ctrl-sub-color', state.subtitleColor);
-  setVal('ctrl-sub-color-hex', state.subtitleColor);
-  setVal('ctrl-text-anim', state.textAnim);
-
-  // Alignment buttons
-  document.querySelectorAll('#ctrl-align .btn-seg').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.val === state.align);
-  });
-
-  // Wave position buttons
-  document.querySelectorAll('#ctrl-wave-pos .btn-seg').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.val === state.wavePos);
-  });
-
-  setVal('ctrl-fill-mode', state.fillMode);
-  setVal('ctrl-solid-color', state.solidColor);
-  setVal('ctrl-solid-hex', state.solidColor);
-  setVal('ctrl-grad1', state.grad1); setVal('ctrl-grad1-hex', state.grad1);
-  setVal('ctrl-grad2', state.grad2); setVal('ctrl-grad2-hex', state.grad2);
-  setVal('ctrl-grad3', state.grad3); setVal('ctrl-grad3-hex', state.grad3);
-  setVal('ctrl-angle', state.gradAngle); setDisp('val-angle', state.gradAngle + '°');
-
-  setVal('ctrl-pattern', state.pattern);
-  setVal('ctrl-pattern-opacity', state.patternOpacity); setDisp('val-pattern-opacity', state.patternOpacity + '%');
-
-  setVal('ctrl-wave', state.waveEnabled);
-  setVal('ctrl-wave-style', state.waveStyle);
-  setVal('ctrl-wave-color', state.waveColor);
-  setVal('ctrl-wave-hex', state.waveColor);
-
+  const sv=(id,val)=>{ const el=document.getElementById(id); if(!el) return; el.type==='checkbox'?el.checked=!!val:el.value=val; };
+  const sd=(id,val)=>{ const el=document.getElementById(id); if(el) el.textContent=val; };
+  sv('ctrl-width',state.width);    sd('val-width',state.width+'px');
+  sv('ctrl-height',state.height);  sd('val-height',state.height+'px');
+  sv('ctrl-radius',state.radius);  sd('val-radius',state.radius+'px');
+  sv('ctrl-border',state.borderEnabled); sv('ctrl-border-color',state.borderColor);
+  sv('ctrl-title',state.title); sv('ctrl-subtitle',state.subtitle); sv('ctrl-eyebrow',state.eyebrow); sv('ctrl-eyebrow-show',state.eyebrowShow);
+  sv('ctrl-font',state.font);
+  sv('ctrl-title-size',state.titleSize); sd('val-title-size',state.titleSize+'px');
+  sv('ctrl-sub-size',state.subtitleSize); sd('val-sub-size',state.subtitleSize+'px');
+  sv('ctrl-spacing',state.letterSpacing); sd('val-spacing',state.letterSpacing+'px');
+  sv('ctrl-title-color',state.titleColor); sv('ctrl-title-color-hex',state.titleColor);
+  sv('ctrl-sub-color',state.subtitleColor); sv('ctrl-sub-color-hex',state.subtitleColor);
+  sv('ctrl-text-anim',state.textAnim);
+  document.querySelectorAll('#ctrl-align .btn-seg').forEach(b=>b.classList.toggle('active',b.dataset.val===state.align));
+  document.querySelectorAll('#ctrl-wave-pos .btn-seg').forEach(b=>b.classList.toggle('active',b.dataset.val===state.wavePos));
+  sv('ctrl-fill-mode',state.fillMode); sv('ctrl-solid-color',state.solidColor); sv('ctrl-solid-hex',state.solidColor);
+  sv('ctrl-grad1',state.grad1); sv('ctrl-grad1-hex',state.grad1);
+  sv('ctrl-grad2',state.grad2); sv('ctrl-grad2-hex',state.grad2);
+  sv('ctrl-grad3',state.grad3); sv('ctrl-grad3-hex',state.grad3);
+  sv('ctrl-angle',state.gradAngle); sd('val-angle',state.gradAngle+'°');
+  sv('ctrl-pattern',state.pattern); sv('ctrl-pattern-opacity',state.patternOpacity); sd('val-pattern-opacity',state.patternOpacity+'%');
+  sv('ctrl-wave',state.waveEnabled); sv('ctrl-wave-style',state.waveStyle); sv('ctrl-wave-color',state.waveColor); sv('ctrl-wave-hex',state.waveColor);
   updateFillModeVis();
 }
 
 function updateFillModeVis() {
-  const mode = state.fillMode;
-  const solidRow = document.getElementById('solid-row');
-  const gradRows = document.getElementById('gradient-rows');
-  const angleRow = document.getElementById('angle-row');
-
-  if (mode === 'solid') {
-    solidRow.style.display = '';
-    gradRows.style.display = 'none';
-  } else {
-    solidRow.style.display = 'none';
-    gradRows.style.display = '';
-    angleRow.style.display = mode === 'radial' ? 'none' : '';
-  }
+  const mode=state.fillMode;
+  document.getElementById('solid-row').style.display=mode==='solid'?'':'none';
+  document.getElementById('gradient-rows').style.display=mode==='solid'?'none':'';
+  const ar=document.getElementById('angle-row'); if(ar) ar.style.display=mode==='radial'?'none':'';
 }
 
 /* ══════════════════════════════════════════
    ZOOM
 ══════════════════════════════════════════ */
-
 function applyZoom() {
-  const area = document.getElementById('banner-preview-area');
-  const pct  = state.zoom / 100;
-  area.style.transform = `scale(${pct})`;
-  area.style.marginBottom = `-${Math.round(state.height * (1 - pct) * 0.5)}px`;
-  document.getElementById('zoom-display').textContent = state.zoom + '%';
+  const area=document.getElementById('banner-preview-area'); if(!area) return;
+  const pct=state.zoom/100;
+  area.style.transform=`scale(${pct})`;
+  area.style.marginBottom=`-${Math.round(state.height*(1-pct)*0.5)}px`;
+  document.getElementById('zoom-display').textContent=state.zoom+'%';
+}
+
+/* ══════════════════════════════════════════
+   APP MODE SWITCHING
+══════════════════════════════════════════ */
+function switchMode(mode) {
+  state.appMode=mode; saveState();
+  document.getElementById('view-banner').classList.toggle('active', mode==='banner');
+  document.getElementById('view-readme').classList.toggle('active', mode==='readme');
+  document.getElementById('left-banner-panels').style.display=mode==='banner'?'':'none';
+  document.getElementById('left-readme-panels').style.display=mode==='readme'?'':'none';
+  document.getElementById('right-banner-panels').style.display=mode==='banner'?'':'none';
+  document.getElementById('right-readme-panels').style.display=mode==='readme'?'':'none';
+  document.getElementById('btn-export-svg').style.display=mode==='banner'?'':'none';
+  document.getElementById('btn-export-readme').style.display=mode==='readme'?'':'none';
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+  if (mode==='readme') { renderSectionList(); renderSectionEditor(); renderReadmeFull(); }
+}
+
+function switchReadmeView(view) {
+  state.readmeView=view; saveState();
+  const isRendered=view==='rendered';
+  const fullFrame=document.getElementById('readme-full-frame');
+  const rawWrap  =document.getElementById('readme-raw-wrap');
+  fullFrame.style.display=isRendered?'':'none';
+  rawWrap.style.display  =isRendered?'none':'';
+  document.querySelectorAll('.preview-view-tab').forEach(t=>t.classList.toggle('active',t.dataset.view===view));
 }
 
 /* ══════════════════════════════════════════
    TEMPLATES UI
 ══════════════════════════════════════════ */
-
 function buildTemplateThumbnail(tmpl) {
-  const { bg, accent, textColor } = tmpl.thumb;
-  const bgStr = `linear-gradient(135deg, ${bg[0]}, ${bg[1]})`;
-  return `
-<svg class="template-thumb" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="tg-${tmpl.id}" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${bg[0]}"/>
-      <stop offset="100%" stop-color="${bg[1]}"/>
-    </linearGradient>
-  </defs>
-  <rect width="120" height="40" fill="url(#tg-${tmpl.id})"/>
-  <rect x="8" y="8" width="30" height="4" rx="2" fill="${accent}" opacity="0.7"/>
-  <rect x="8" y="18" width="60" height="6" rx="3" fill="${textColor}" opacity="0.9"/>
-  <rect x="8" y="29" width="44" height="3" rx="1.5" fill="${textColor}" opacity="0.4"/>
-  <rect x="90" y="12" width="22" height="16" rx="8" fill="${accent}" opacity="0.2" stroke="${accent}" stroke-width="0.8" stroke-opacity="0.5"/>
-</svg>`;
+  const {bg,accent,textColor}=tmpl.thumb;
+  return `<svg class="template-thumb" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="tg-${tmpl.id}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${bg[0]}"/><stop offset="100%" stop-color="${bg[1]}"/></linearGradient></defs><rect width="120" height="40" fill="url(#tg-${tmpl.id})"/><rect x="8" y="8" width="30" height="4" rx="2" fill="${accent}" opacity="0.7"/><rect x="8" y="18" width="60" height="6" rx="3" fill="${textColor}" opacity="0.9"/><rect x="8" y="29" width="44" height="3" rx="1.5" fill="${textColor}" opacity="0.4"/><rect x="90" y="12" width="22" height="16" rx="8" fill="${accent}" opacity="0.2" stroke="${accent}" stroke-width="0.8" stroke-opacity="0.5"/></svg>`;
 }
 
 function initTemplates() {
-  const grid = document.getElementById('templates-grid');
-  grid.innerHTML = TEMPLATES.map(tmpl => `
-<div class="template-card${state.activeTemplate === tmpl.id ? ' active' : ''}" data-id="${tmpl.id}" role="button" tabindex="0" aria-label="Apply ${tmpl.name} template">
-  ${buildTemplateThumbnail(tmpl)}
-  <div class="template-name">${tmpl.name}</div>
-</div>`).join('');
-
-  grid.querySelectorAll('.template-card').forEach(card => {
-    const click = () => {
-      const tmpl = TEMPLATES.find(t => t.id === card.dataset.id);
-      if (tmpl) applyTemplate(tmpl);
-    };
-    card.addEventListener('click', click);
-    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); click(); } });
+  const grid=document.getElementById('templates-grid');
+  grid.innerHTML=TEMPLATES.map(t=>`<div class="template-card${state.activeTemplate===t.id?' active':''}" data-id="${t.id}" role="button" tabindex="0" aria-label="Apply ${t.name}">${buildTemplateThumbnail(t)}<div class="template-name">${t.name}</div></div>`).join('');
+  grid.querySelectorAll('.template-card').forEach(card=>{
+    const click=()=>{ const t=TEMPLATES.find(x=>x.id===card.dataset.id); if(t) applyTemplate(t); };
+    card.addEventListener('click',click);
+    card.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();click();} });
   });
 }
 
 /* ══════════════════════════════════════════
-   BADGE QUICK-ADD UI
+   BADGE LIBRARY UI
 ══════════════════════════════════════════ */
-
-function initBadgeLibrary() {
-  renderBadgeLibrary(BADGE_LIBRARY);
-}
+function initBadgeLibrary() { renderBadgeLibrary(BADGE_LIBRARY); }
 
 function renderBadgeLibrary(badges) {
-  const container = document.getElementById('badge-quick-add');
-  const existing  = new Set(state.badges.map(b => b.label));
-
-  container.innerHTML = badges.map(b => `
-<button class="badge-pill${existing.has(b.label) ? ' added' : ''}"
-  data-label="${escXml(b.label)}"
-  style="background:${b.bg || b.color + '22'};color:${b.textColor || b.color};border-color:${b.color}44;"
-  aria-label="Add ${b.label} badge"
-  ${existing.has(b.label) ? 'disabled' : ''}>
-  <span class="badge-dot" style="background:${b.textColor || b.color}"></span>
-  ${escXml(b.label)}
-</button>`).join('');
-
-  container.querySelectorAll('.badge-pill:not(.added)').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const label = btn.dataset.label;
-      const def   = BADGE_LIBRARY.find(b => b.label === label);
-      if (!def) return;
-      state.badges.push({ ...def });
-      saveState();
-      renderActiveBadgeList();
-      renderBadgeRow();
-      updateCodeOutput();
-      btn.classList.add('added');
-      btn.disabled = true;
-      showToast(`${label} badge added`, 'success');
+  const container=document.getElementById('badge-quick-add');
+  const existing=new Set(state.badges.map(b=>b.label));
+  container.innerHTML=badges.map(b=>`<button class="badge-pill${existing.has(b.label)?' added':''}" data-label="${escXml(b.label)}" style="background:${b.bg||b.color+'22'};color:${b.textColor||b.color};border-color:${b.color}44;" ${existing.has(b.label)?'disabled':''}><span class="badge-dot" style="background:${b.textColor||b.color}"></span>${escXml(b.label)}</button>`).join('');
+  container.querySelectorAll('.badge-pill:not(.added)').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const def=BADGE_LIBRARY.find(b=>b.label===btn.dataset.label); if(!def) return;
+      state.badges.push({...def}); saveState(); renderActiveBadgeList(); renderBadgeRow(); updateCodeOutput();
+      if (state.appMode==='readme') renderReadmeFull();
+      btn.classList.add('added'); btn.disabled=true; showToast(`${def.label} added`,'success');
     });
   });
 }
@@ -2333,295 +1798,195 @@ function renderBadgeLibrary(badges) {
 /* ══════════════════════════════════════════
    EVENT BINDINGS
 ══════════════════════════════════════════ */
-
-function bindSlider(id, stateKey, displayId, suffix = '', decimals = 0) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.addEventListener('input', () => {
-    const val = parseFloat(el.value);
-    state[stateKey] = val;
-    const disp = document.getElementById(displayId);
-    if (disp) disp.textContent = val.toFixed(decimals) + suffix;
-    renderBanner();
-    saveState();
-  });
+function bindSlider(id,key,dispId,suffix='',dec=0) {
+  const el=document.getElementById(id); if(!el) return;
+  el.addEventListener('input',()=>{ const v=parseFloat(el.value); state[key]=v; const d=document.getElementById(dispId); if(d) d.textContent=v.toFixed(dec)+suffix; renderBanner(); saveState(); });
 }
-
-function bindText(id, stateKey) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.addEventListener('input', () => {
-    state[stateKey] = el.value;
-    renderBanner();
-    saveState();
-  });
+function bindText(id,key) {
+  const el=document.getElementById(id); if(!el) return;
+  el.addEventListener('input',()=>{ state[key]=el.value; renderBanner(); saveState(); });
 }
-
-function bindCheckbox(id, stateKey, cb) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.addEventListener('change', () => {
-    state[stateKey] = el.checked;
-    if (cb) cb();
-    renderBanner();
-    saveState();
-  });
+function bindCheckbox(id,key,cb) {
+  const el=document.getElementById(id); if(!el) return;
+  el.addEventListener('change',()=>{ state[key]=el.checked; if(cb) cb(); renderBanner(); saveState(); });
 }
-
-function bindSelect(id, stateKey, cb) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.addEventListener('change', () => {
-    state[stateKey] = el.value;
-    if (cb) cb();
-    renderBanner();
-    saveState();
-  });
+function bindSelect(id,key,cb) {
+  const el=document.getElementById(id); if(!el) return;
+  el.addEventListener('change',()=>{ state[key]=el.value; if(cb) cb(); renderBanner(); saveState(); });
 }
-
-function bindColor(pickId, hexId, stateKey) {
-  const pick = document.getElementById(pickId);
-  const hex  = document.getElementById(hexId);
-  if (!pick) return;
-  pick.addEventListener('input', () => {
-    state[stateKey] = pick.value;
-    if (hex) hex.value = pick.value;
-    renderBanner();
-    saveState();
-  });
-  if (hex) {
-    hex.addEventListener('input', () => {
-      const val = hex.value.trim();
-      if (/^#[0-9a-fA-F]{6}$/.test(val)) {
-        state[stateKey] = val;
-        pick.value = val;
-        renderBanner();
-        saveState();
-      }
-    });
-  }
+function bindColor(pickId,hexId,key) {
+  const pick=document.getElementById(pickId), hex=document.getElementById(hexId); if(!pick) return;
+  pick.addEventListener('input',()=>{ state[key]=pick.value; if(hex) hex.value=pick.value; renderBanner(); saveState(); });
+  if(hex) hex.addEventListener('input',()=>{ const v=hex.value.trim(); if(/^#[0-9a-fA-F]{6}$/.test(v)){state[key]=v;pick.value=v;renderBanner();saveState();} });
 }
-
-function bindBtnGroup(groupId, stateKey, cb) {
-  const group = document.getElementById(groupId);
-  if (!group) return;
-  group.querySelectorAll('.btn-seg').forEach(btn => {
-    btn.addEventListener('click', () => {
-      group.querySelectorAll('.btn-seg').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      state[stateKey] = btn.dataset.val;
-      if (cb) cb();
-      renderBanner();
-      saveState();
-    });
-  });
+function bindBtnGroup(groupId,key,cb) {
+  const g=document.getElementById(groupId); if(!g) return;
+  g.querySelectorAll('.btn-seg').forEach(btn=>{ btn.addEventListener('click',()=>{ g.querySelectorAll('.btn-seg').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); state[key]=btn.dataset.val; if(cb) cb(); renderBanner(); saveState(); }); });
 }
 
 function initEventBindings() {
-  /* ── Dimension sliders ── */
-  bindSlider('ctrl-width',  'width',  'val-width',  'px');
-  bindSlider('ctrl-height', 'height', 'val-height', 'px');
-  bindSlider('ctrl-radius', 'radius', 'val-radius', 'px');
+  // Sliders
+  bindSlider('ctrl-width','width','val-width','px');
+  bindSlider('ctrl-height','height','val-height','px');
+  bindSlider('ctrl-radius','radius','val-radius','px');
+  bindCheckbox('ctrl-border','borderEnabled');
+  bindColor('ctrl-border-color',null,'borderColor');
+  bindText('ctrl-title','title'); bindText('ctrl-subtitle','subtitle'); bindText('ctrl-eyebrow','eyebrow');
+  bindCheckbox('ctrl-eyebrow-show','eyebrowShow');
+  bindSelect('ctrl-font','font');
+  bindSlider('ctrl-title-size','titleSize','val-title-size','px');
+  bindSlider('ctrl-sub-size','subtitleSize','val-sub-size','px');
+  bindSlider('ctrl-spacing','letterSpacing','val-spacing','px',1);
+  bindBtnGroup('ctrl-align','align');
+  bindColor('ctrl-title-color','ctrl-title-color-hex','titleColor');
+  bindColor('ctrl-sub-color','ctrl-sub-color-hex','subtitleColor');
+  bindSelect('ctrl-text-anim','textAnim');
+  bindSelect('ctrl-fill-mode','fillMode',updateFillModeVis);
+  bindColor('ctrl-solid-color','ctrl-solid-hex','solidColor');
+  bindColor('ctrl-grad1','ctrl-grad1-hex','grad1'); bindColor('ctrl-grad2','ctrl-grad2-hex','grad2'); bindColor('ctrl-grad3','ctrl-grad3-hex','grad3');
+  bindSlider('ctrl-angle','gradAngle','val-angle','°');
+  bindSelect('ctrl-pattern','pattern');
+  bindSlider('ctrl-pattern-opacity','patternOpacity','val-pattern-opacity','%');
+  bindCheckbox('ctrl-wave','waveEnabled'); bindSelect('ctrl-wave-style','waveStyle');
+  bindColor('ctrl-wave-color','ctrl-wave-hex','waveColor');
+  bindBtnGroup('ctrl-wave-pos','wavePos');
 
-  /* ── Border ── */
-  bindCheckbox('ctrl-border', 'borderEnabled');
-  bindColor('ctrl-border-color', null, 'borderColor');
+  // GitHub theme (banner mode)
+  document.querySelectorAll('#view-banner .gh-theme-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{ document.querySelectorAll('#view-banner .gh-theme-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); state.githubTheme=btn.dataset.theme; document.getElementById('readme-frame').dataset.theme=state.githubTheme; saveState(); });
+  });
 
-  /* ── Content text ── */
-  bindText('ctrl-title',    'title');
-  bindText('ctrl-subtitle', 'subtitle');
-  bindText('ctrl-eyebrow',  'eyebrow');
-  bindCheckbox('ctrl-eyebrow-show', 'eyebrowShow');
+  // GitHub theme (readme mode)
+  document.querySelectorAll('#view-readme .gh-theme-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{ document.querySelectorAll('#view-readme .gh-theme-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); state.readmeGithubTheme=btn.dataset.theme; const ff=document.getElementById('readme-full-frame'); if(ff) ff.dataset.theme=btn.dataset.theme; saveState(); });
+  });
 
-  /* ── Typography ── */
-  bindSelect('ctrl-font',      'font');
-  bindSlider('ctrl-title-size', 'titleSize', 'val-title-size', 'px');
-  bindSlider('ctrl-sub-size',   'subtitleSize', 'val-sub-size', 'px');
-  bindSlider('ctrl-spacing',    'letterSpacing', 'val-spacing', 'px', 1);
-  bindBtnGroup('ctrl-align', 'align');
-  bindColor('ctrl-title-color', 'ctrl-title-color-hex', 'titleColor');
-  bindColor('ctrl-sub-color',   'ctrl-sub-color-hex',   'subtitleColor');
-  bindSelect('ctrl-text-anim', 'textAnim');
+  // Zoom
+  document.getElementById('btn-zoom-in').addEventListener('click',()=>{ state.zoom=Math.min(state.zoom+10,150); applyZoom(); saveState(); });
+  document.getElementById('btn-zoom-out').addEventListener('click',()=>{ state.zoom=Math.max(state.zoom-10,25); applyZoom(); saveState(); });
 
-  /* ── Background ── */
-  bindSelect('ctrl-fill-mode', 'fillMode', updateFillModeVis);
-  bindColor('ctrl-solid-color', 'ctrl-solid-hex', 'solidColor');
-  bindColor('ctrl-grad1', 'ctrl-grad1-hex', 'grad1');
-  bindColor('ctrl-grad2', 'ctrl-grad2-hex', 'grad2');
-  bindColor('ctrl-grad3', 'ctrl-grad3-hex', 'grad3');
-  bindSlider('ctrl-angle', 'gradAngle', 'val-angle', '°');
+  // Export buttons
+  document.getElementById('btn-export-svg').addEventListener('click',downloadSVG);
+  document.getElementById('btn-export-png').addEventListener('click',downloadPNG);
+  document.getElementById('btn-export-readme').addEventListener('click',downloadReadme);
+  document.getElementById('btn-copy-code').addEventListener('click',()=>copyToClipboard(getCurrentCode()));
+  document.getElementById('btn-copy-readme').addEventListener('click',()=>copyToClipboard(compileReadme()));
 
-  /* ── Pattern ── */
-  bindSelect('ctrl-pattern', 'pattern');
-  bindSlider('ctrl-pattern-opacity', 'patternOpacity', 'val-pattern-opacity', '%');
+  // Drawer tabs (banner mode)
+  document.querySelectorAll('.drawer-tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{ document.querySelectorAll('.drawer-tab').forEach(t=>t.classList.remove('active')); tab.classList.add('active'); state.activeTab=tab.dataset.tab; updateCodeOutput(); });
+  });
 
-  /* ── Wave ── */
-  bindCheckbox('ctrl-wave', 'waveEnabled');
-  bindSelect('ctrl-wave-style', 'waveStyle');
-  bindColor('ctrl-wave-color', 'ctrl-wave-hex', 'waveColor');
-  bindBtnGroup('ctrl-wave-pos', 'wavePos');
+  // Mode switcher
+  document.querySelectorAll('.mode-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>switchMode(btn.dataset.mode));
+  });
 
-  /* ── GitHub theme toggle ── */
-  document.querySelectorAll('.gh-theme-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.gh-theme-btn').forEach(b => b.classList.remove('active'));
+  // README view tabs (rendered / raw)
+  document.querySelectorAll('.preview-view-tab').forEach(tab=>{
+    tab.addEventListener('click',()=>switchReadmeView(tab.dataset.view));
+  });
+
+  // README type buttons (profile / project)
+  document.querySelectorAll('.readme-type-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.readme-type-btn').forEach(b=>b.classList.remove('active'));
       btn.classList.add('active');
-      state.githubTheme = btn.dataset.theme;
-      document.getElementById('readme-frame').dataset.theme = state.githubTheme;
-      saveState();
+      state.readmeType=btn.dataset.type;
+      seedSections(state.readmeType);
+      saveState(); renderSectionList(); renderSectionEditor(); renderReadmeFull();
     });
   });
 
-  /* ── Zoom ── */
-  document.getElementById('btn-zoom-in').addEventListener('click', () => {
-    state.zoom = Math.min(state.zoom + 10, 150);
-    applyZoom();
-    saveState();
-  });
-  document.getElementById('btn-zoom-out').addEventListener('click', () => {
-    state.zoom = Math.max(state.zoom - 10, 25);
-    applyZoom();
-    saveState();
+  // Add custom section
+  document.getElementById('btn-add-section').addEventListener('click',()=>{
+    const sec=makeSectionFromDef('custom');
+    state.sections.push(sec); state.activeSectionId=sec.id;
+    saveState(); renderSectionList(); renderSectionEditor(); renderReadmeFull();
+    showToast('Custom section added','success');
   });
 
-  /* ── Export buttons ── */
-  document.getElementById('btn-export-svg').addEventListener('click', downloadSVG);
-  document.getElementById('btn-export-png').addEventListener('click', downloadPNG);
-  document.getElementById('btn-copy-code').addEventListener('click', () => {
-    copyToClipboard(getCurrentCode());
+  // Action buttons
+  document.getElementById('btn-randomize').addEventListener('click',randomizeDesign);
+  document.getElementById('btn-reset').addEventListener('click',()=>{
+    if (!confirm('Reset to defaults? This will clear your current design and README sections.')) return;
+    state=deepClone(DEFAULT_STATE);
+    seedSections('profile');
+    syncAllControls(); renderBanner(); renderBadgeRow(); renderSectionList(); renderSectionEditor(); renderReadmeFull(); saveState();
+    document.querySelectorAll('.template-card').forEach(el=>el.classList.remove('active'));
+    showToast('Reset complete','');
   });
 
-  /* ── Action buttons ── */
-  document.getElementById('btn-randomize').addEventListener('click', randomizeDesign);
-  document.getElementById('btn-reset').addEventListener('click', () => {
-    if (confirm('Reset to defaults? This will clear your current design.')) {
-      const badges = state.badges;
-      state = deepClone(DEFAULT_STATE);
-      state.badges = badges;
-      state.activeTemplate = null;
-      syncAllControls();
-      renderBanner();
-      renderBadgeRow();
-      saveState();
-      showToast('Design reset', '');
+  // Badge search
+  const searchInput=document.getElementById('badge-search');
+  searchInput.addEventListener('input',()=>{ const q=searchInput.value.toLowerCase().trim(); renderBadgeLibrary(q?BADGE_LIBRARY.filter(b=>b.label.toLowerCase().includes(q)):BADGE_LIBRARY); });
 
-      // Clear active template
-      document.querySelectorAll('.template-card').forEach(el => el.classList.remove('active'));
-    }
+  // Custom badge add
+  document.getElementById('btn-add-custom-badge').addEventListener('click',()=>{
+    const label=(document.getElementById('badge-custom-label').value||'').trim();
+    const message=(document.getElementById('badge-custom-message').value||'').trim();
+    const color=document.getElementById('badge-custom-color').value;
+    const style=document.getElementById('badge-custom-style').value;
+    if(!label){ showToast('Enter a badge label','error'); return; }
+    state.badges.push({label,message,color,bg:color+'22',textColor:color,badgeStyle:style,custom:true});
+    saveState(); renderActiveBadgeList(); renderBadgeRow(); updateCodeOutput();
+    if(state.appMode==='readme') renderReadmeFull();
+    showToast('Custom badge added','success');
+    document.getElementById('badge-custom-label').value=''; document.getElementById('badge-custom-message').value='';
   });
 
-  /* ── Drawer tabs ── */
-  document.querySelectorAll('.drawer-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.drawer-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      state.activeTab = tab.dataset.tab;
-      updateCodeOutput();
-    });
-  });
-
-  /* ── Badge search ── */
-  const searchInput = document.getElementById('badge-search');
-  searchInput.addEventListener('input', () => {
-    const q = searchInput.value.toLowerCase().trim();
-    const filtered = q
-      ? BADGE_LIBRARY.filter(b => b.label.toLowerCase().includes(q))
-      : BADGE_LIBRARY;
-    renderBadgeLibrary(filtered);
-  });
-
-  /* ── Custom badge add ── */
-  document.getElementById('btn-add-custom-badge').addEventListener('click', () => {
-    const label   = document.getElementById('badge-custom-label').value.trim();
-    const message = document.getElementById('badge-custom-message').value.trim();
-    const color   = document.getElementById('badge-custom-color').value;
-    const style   = document.getElementById('badge-custom-style').value;
-
-    if (!label) { showToast('Please enter a badge label', 'error'); return; }
-
-    const badge = {
-      label, message, color,
-      bg: color + '22',
-      textColor: color,
-      badgeStyle: style,
-      custom: true,
-    };
-    state.badges.push(badge);
-    saveState();
-    renderActiveBadgeList();
-    renderBadgeRow();
-    updateCodeOutput();
-    showToast(`Custom badge added`, 'success');
-
-    // Clear inputs
-    document.getElementById('badge-custom-label').value = '';
-    document.getElementById('badge-custom-message').value = '';
-  });
-
-  /* ── Keyboard shortcuts ── */
-  document.addEventListener('keydown', e => {
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
-      e.preventDefault();
-      downloadSVG();
-    }
-    if (e.key === 'r' || e.key === 'R') {
-      randomizeDesign();
-    }
+  // Keyboard shortcuts
+  document.addEventListener('keydown',e=>{
+    if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT') return;
+    if((e.ctrlKey||e.metaKey)&&e.key==='s'){ e.preventDefault(); state.appMode==='readme'?downloadReadme():downloadSVG(); }
+    if(e.key==='r'||e.key==='R') randomizeDesign();
   });
 }
 
 /* ══════════════════════════════════════════
    INIT
 ══════════════════════════════════════════ */
-
 function init() {
-  // Load saved state or start with default
   const hasSaved = loadSavedState();
 
-  // Sync controls to state
-  syncAllControls();
-
-  // Apply zoom
-  applyZoom();
-
-  // Apply saved github theme
-  document.getElementById('readme-frame').dataset.theme = state.githubTheme;
-  document.querySelectorAll('.gh-theme-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.theme === state.githubTheme);
-  });
-
-  // Build templates grid
-  initTemplates();
-
-  // Build badge library
-  initBadgeLibrary();
-
-  // Render active badge list
-  renderActiveBadgeList();
-
-  // Initial banner render
-  renderBanner();
-  renderBadgeRow();
-
-  // Bind all events
-  initEventBindings();
-
-  // Apply default template if fresh start
-  if (!hasSaved) {
-    applyTemplate(TEMPLATES[0], false);
+  // Seed sections if none saved
+  if (!state.sections || !state.sections.length) {
+    seedSections(state.readmeType || 'profile');
   }
 
-  // Keyboard shortcuts hint
-  console.log(
-    '%cBannerForge 🚀\n%cKeyboard shortcuts:\n  R — Randomize\n  Ctrl+S — Export SVG',
-    'font-size:16px;font-weight:bold;color:#58a6ff;',
-    'color:#8b949e;'
-  );
+  syncAllControls();
+  applyZoom();
+
+  // Apply saved github themes
+  document.getElementById('readme-frame').dataset.theme=state.githubTheme;
+  document.querySelectorAll('#view-banner .gh-theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.theme===state.githubTheme));
+  const ff=document.getElementById('readme-full-frame'); if(ff) ff.dataset.theme=state.readmeGithubTheme||'dark';
+  document.querySelectorAll('#view-readme .gh-theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.theme===(state.readmeGithubTheme||'dark')));
+
+  // Apply saved readme type button state
+  document.querySelectorAll('.readme-type-btn').forEach(b=>b.classList.toggle('active',b.dataset.type===state.readmeType));
+
+  initTemplates();
+  initBadgeLibrary();
+  renderActiveBadgeList();
+  renderBanner();
+  renderBadgeRow();
+  initEventBindings();
+  updateCodeOutput();
+
+  // Apply mode
+  switchMode(state.appMode||'banner');
+  if (state.appMode==='readme') {
+    switchReadmeView(state.readmeView||'rendered');
+  }
+
+  // Apply default template on fresh start
+  if (!hasSaved) applyTemplate(TEMPLATES[0],false);
+
+  console.log('%cBannerForge v2 🚀\n%cBanner Studio + README Builder\nR — Randomize  |  Ctrl+S — Export','font-size:15px;font-weight:bold;color:#58a6ff;','color:#8b949e;');
 }
 
 document.addEventListener('DOMContentLoaded', init);
-
 </script>
 </body>
 </html>
